@@ -425,11 +425,13 @@ const observer =
         (entries) =>
           entries.forEach((e) => {
             if (e.isIntersecting) {
-              document
-                .querySelectorAll(".chapter-nav a")
-                .forEach((a) =>
-                  a.classList.toggle("current", a.hash === "#" + e.target.id),
-                );
+              document.querySelectorAll(".chapter-nav a").forEach((a) => {
+                const on = a.hash === "#" + e.target.id;
+                a.classList.toggle("current", on);
+                on
+                  ? a.setAttribute("aria-current", "true")
+                  : a.removeAttribute("aria-current");
+              });
               const label = document.querySelector("#chapter-label");
               if (label) label.textContent = e.target.dataset.chapter;
               document
