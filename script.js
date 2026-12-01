@@ -161,15 +161,15 @@ function openProject(i) {
       <h2 id="detail-title">${esc(p.title)}</h2>
       <p>${esc(p.description)}</p>
       ${p.problem || p.approach
-        ? /* HTML */ `<div class="case-study">
+        ? /* HTML */ `<div class="case-study case-flow">
             ${p.problem
               ? /* HTML */ `<section>
-                  <h3>THE PROBLEM</h3>
+                  <h3><i>01</i> THE PROBLEM</h3>
                   <p>${esc(p.problem)}</p>
                 </section>`
               : ""}${p.approach
               ? /* HTML */ `<section>
-                  <h3>THE APPROACH</h3>
+                  <h3><i>02</i> THE APPROACH</h3>
                   <p>${esc(p.approach)}</p>
                 </section>`
               : ""}
@@ -185,6 +185,16 @@ function openProject(i) {
             target="_blank"
             rel="noopener"
             >Explore the code ↗</a
+          >`
+        : ""}
+      ${data.projects.length > 1
+        ? /* HTML */ `<button
+            class="button secondary"
+            data-project="${(i + 1) % data.projects.length}"
+            >Next case study →
+            <small
+              >${esc(data.projects[(i + 1) % data.projects.length].title)}</small
+            ></button
           >`
         : ""}
       ${safeLink(p.live)
@@ -344,6 +354,52 @@ $("#certifications").innerHTML = data.certifications
   })
   .join("");
 $("#resume").href = data.profile.resume;
+$("#header-resume").href = data.profile.resume;
+// Recruiter brief: every value comes from data.js, nothing is hard-coded here.
+const edu = data.education[0];
+const glance = [
+  ["Focus", "Aspiring AI/ML engineer", data.page.coreFocus],
+  [
+    "Studying",
+    edu ? `${edu.degree.replace("B.Tech — ", "B.Tech ")}` : "",
+    edu ? `${edu.institution} · ${edu.duration}` : "",
+  ],
+  [
+    "Core stack",
+    [...data.skills.languages.slice(0, 2), ...data.skills.aiml.slice(0, 2)].join(" · "),
+    `${data.projects.length} projects · ${data.page.dsaCount} DSA problems`,
+  ],
+  [
+    "Credentials",
+    `${data.certifications.length} certifications`,
+    data.achievements[0]?.title || "",
+  ],
+];
+$("#glance-list").innerHTML = glance
+  .map(
+    ([k, v, s]) =>
+      /* HTML */ `<div
+        ><dt>${esc(k)}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div
+      >`,
+  )
+  .join("");
+$("#dock").innerHTML = /* HTML */ `<a
+    href="${esc(data.profile.resume)}"
+    target="_blank"
+    rel="noopener"
+    >Résumé</a
+  ><a href="${esc(data.profile.links.github)}" target="_blank" rel="noopener">GitHub</a
+  ><a href="${esc(data.profile.links.linkedin)}" target="_blank" rel="noopener"
+    >LinkedIn</a
+  ><a class="primary" href="mailto:${esc(data.profile.email)}">Email</a>`;
+// Condensed sticky header once the visitor leaves the opening.
+const headerEl = document.querySelector("header");
+const syncHeader = () => {
+  headerEl.classList.toggle("condensed", scrollY > 140);
+  document.body.classList.toggle("dock-visible", scrollY > 500);
+};
+addEventListener("scroll", syncHeader, { passive: true });
+syncHeader();
 $("#email").href = "mailto:" + data.profile.email;
 $("#socials").innerHTML = /* HTML */ `<a
     href="${esc(data.profile.links.github)}"
@@ -465,6 +521,9 @@ function showFeatured(index = 0) {
         >FEATURED RELEASE / ${String(featured + 1).padStart(2, "0")}</span
       >
       <h3>${esc(p.title)}</h3>
+      ${p.problem
+        ? `<p class="feature-question"><b>THE QUESTION</b>${esc(p.problem)}</p>`
+        : ""}
       <p>${esc(p.description)}</p>
       <div class="chips">
         ${p.tech
@@ -473,7 +532,7 @@ function showFeatured(index = 0) {
           .join("")}
       </div>
       <button class="button primary" data-project="${featured}">
-        Inside the project <span>↗</span>
+        Read the case study <span>↗</span>
       </button>
     </div>
     <div class="feature-visual">

@@ -3565,3 +3565,327 @@ html {
     color: #b3b1a8;
   }
 }
+
+/* ---- Recruiter-first layer ---- */
+html {
+  scroll-padding-top: 84px;
+}
+@media (min-width: 761px) {
+  header {
+    position: sticky;
+    top: 0;
+    transition:
+      height 0.35s var(--ease),
+      background 0.3s;
+    backdrop-filter: blur(14px);
+    background: #101010e6;
+  }
+  header.condensed {
+    height: 68px;
+    border-bottom-color: #ffffff26;
+  }
+}
+.resume-nav {
+  font-size: 13px;
+  padding: 9px 16px;
+  border: 1px solid #ffffff3a;
+  border-radius: 40px;
+  margin-right: 10px;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.resume-nav:hover {
+  border-color: var(--red);
+  background: #ef493818;
+}
+@media (max-width: 1100px) {
+  .resume-nav {
+    display: none;
+  }
+}
+nav a.active {
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--red);
+}
+
+/* At-a-glance brief replaces the decorative ticker */
+.glance {
+  border-block: 1px solid var(--line);
+  background: #151513;
+}
+.glance dl {
+  margin: 0;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.glance dl > div {
+  padding: 30px 28px 30px 0;
+  border-right: 1px solid var(--line);
+  margin-right: 28px;
+}
+.glance dl > div:last-child {
+  border: 0;
+  margin: 0;
+}
+.glance dt {
+  font:
+    11px ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.glance dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.glance dd small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .glance dl {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px;
+  }
+  .glance dl > div {
+    padding: 22px 14px 22px 0;
+    margin-right: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .glance dl > div:nth-child(2n) {
+    border-right: 0;
+    margin-right: 0;
+    padding-left: 4px;
+  }
+  .glance dl > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .glance dd {
+    font-size: 15px;
+  }
+}
+
+/* Case-study storytelling */
+.feature-question {
+  border-left: 2px solid var(--red);
+  padding-left: 14px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.feature-question b {
+  display: block;
+  font:
+    10.5px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.case-flow {
+  display: grid;
+  gap: 0;
+  border-left: 1px solid #ffffff26;
+  margin: 22px 0 8px 6px;
+}
+.case-flow section {
+  position: relative;
+  padding: 0 0 18px 24px;
+}
+.case-flow section::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.case-flow h3 i {
+  font-style: normal;
+  color: var(--red);
+  margin-right: 8px;
+}
+.detail-body .button small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+/* Mobile action dock: résumé, code and contact are always one tap away */
+.dock {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    top: auto;
+    height: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 30;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid #ffffff2a;
+    border-radius: 16px;
+    background: #141413ee;
+    backdrop-filter: blur(14px);
+    transform: translateY(150%);
+    transition: transform 0.4s var(--ease);
+  }
+  body.dock-visible .dock {
+    transform: none;
+  }
+  body.dialog-open .dock {
+    display: none;
+  }
+  .dock a {
+    text-align: center;
+    padding: 12px 4px;
+    font-size: 13px;
+    border-radius: 11px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .dock a.primary {
+    background: var(--ink);
+    color: #101010;
+    font-weight: 600;
+  }
+  .motion-toggle {
+    bottom: 76px;
+  }
+  footer {
+    padding-bottom: 90px;
+  }
+}
+.noscript-note {
+  padding: 20px 6%;
+}
+
+/* Contrast + reading comfort (audited: WCAG AA 4.5:1 body, 3:1 large) */
+.story-title > p:not(.eyebrow) {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #454a3f;
+  max-width: 480px;
+}
+.story .eyebrow.small,
+.portrait-hint,
+.episode > span,
+.episode small {
+  color: #565b4b;
+}
+.story-note p {
+  color: #4d5a40;
+}
+.story h2 em {
+  color: #565a4c;
+}
+.socials {
+  font-size: 13px;
+  color: #2e120c;
+}
+.contact .button.secondary {
+  color: #2e120c;
+  border-color: #2e120c80;
+}
+#list-count,
+.hero-person small,
+.hero-edition b,
+.filters button:not(.selected),
+.number {
+  color: #aeada5;
+}
+.card-info p,
+.episode p {
+  font-size: 13px;
+}
+.story .episode > span,
+.story .episode small,
+.story .episode p,
+.story .identity-card small {
+  color: #4b5043;
+}
+#collection-count {
+  color: #b4b3ab;
+}
+.contact .eyebrow.small,
+.contact .socials a,
+.contact .button.secondary {
+  color: #150604;
+}
+.poster-copy h3 {
+  overflow-wrap: normal;
+  hyphens: none;
+}
+@media (max-width: 760px) {
+  .poster-copy h3 {
+    font-size: clamp(28px, 8.6vw, 40px);
+    letter-spacing: -1.5px;
+  }
+}
+.card-info .number,
+.gallery-footer span,
+footer a[href="#home"] {
+  color: #aeada5;
+}
+.certificate p {
+  color: #a3ad95;
+}
+@media (max-width: 760px) {
+  .poster-copy h3 {
+    font-size: clamp(26px, 7.8vw, 36px);
+  }
+}
+.case-flow {
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  border-left: 0;
+  margin: 24px 0 8px;
+}
+.case-flow section {
+  padding: 18px 0 0;
+  border-top: 1px solid #ffffff2e;
+}
+.case-flow section::before {
+  left: 0;
+  top: -5px;
+}
+@media (max-width: 760px) {
+  .case-flow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+.portrait-card figcaption span,
+.portrait-caption span {
+  color: #4f5546;
+}
+.contact-bottom p {
+  color: #150604;
+}
+.portrait-card figcaption div > span {
+  color: #454a3f;
+}

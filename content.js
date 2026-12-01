@@ -35,7 +35,13 @@
   }
 
   document.querySelectorAll("[data-portrait-webp]").forEach((source) => {
-    if (validPortrait(portfolio.profile.portraitWebp)) {
+    const sized = {
+      sm: portfolio.profile.portraitSmall,
+      md: portfolio.profile.portraitMedium,
+    }[source.dataset.portraitWebp];
+    if (validPortrait(sized)) {
+      source.srcset = sized; // right-sized file keeps the page light
+    } else if (validPortrait(portfolio.profile.portraitWebp)) {
       source.srcset = portfolio.profile.portraitWebp;
     } else {
       source.remove(); // Allows a PNG/JPG-only portrait without an old WebP.

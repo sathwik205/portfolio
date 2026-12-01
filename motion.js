@@ -98,7 +98,7 @@ if ("IntersectionObserver" in window) {
   );
   sceneObserver.observe(hero);
   sceneObserver.observe($("#contact"));
-  sceneObserver.observe($(".ticker"));
+  sceneObserver.observe($(".glance"));
   if (!reducedMotion.matches) {
     const reveals = new IntersectionObserver(
       (entries) =>
@@ -124,7 +124,7 @@ if ("IntersectionObserver" in window) {
 } else {
   document.body.classList.add("hero-visible");
   document
-    .querySelectorAll(".ticker,.contact")
+    .querySelectorAll(".glance,.contact")
     .forEach((el) => el.classList.add("scene-visible"));
 }
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {

@@ -22,7 +22,9 @@ window.PORTFOLIO = {
     "surname": "Veerapuneni",
     "initials": "SV",
     "portraitWebp": "assets/sathwik.webp",
-    "portraitPng": "assets/sathwik.png"
+    "portraitPng": "assets/sathwik.png",
+    "portraitSmall": "assets/sathwik-160.webp",
+    "portraitMedium": "assets/sathwik-800.webp"
   },
   "page": {
     "heroStatus": "AI / ML · ENGINEER IN THE MAKING",
