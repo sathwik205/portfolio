@@ -19,6 +19,15 @@ const profileFields = [
   ["profile.links.linkedin", "LinkedIn profile", "url"],
   ["profile.portraitWebp", "Portrait WebP path (optional)"],
   ["profile.portraitPng", "Portrait PNG / JPG path"],
+  [
+    "profile.portraitSmall",
+    "Small portrait for avatars (optional — empty reuses the main portrait)",
+  ],
+  [
+    "profile.portraitMedium",
+    "Medium portrait for the story card (optional — empty reuses the main portrait)",
+  ],
+  ["page.roleTitle", "Role shown in the at-a-glance brief"],
   ["page.heroStatus", "Role above the opening headline"],
   ["page.headlineStart", "Headline line 1"],
   ["page.headlineMain", "Headline line 2 (without final dot)"],

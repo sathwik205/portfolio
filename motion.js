@@ -55,14 +55,9 @@ function updateScene() {
 function syncMotion() {
   document.body.classList.toggle("motion-paused", motionPaused);
   document.documentElement.classList.toggle("motion-paused", motionPaused);
-  $("#motion-toggle").setAttribute("aria-pressed", String(motionPaused));
-  $("#motion-toggle").setAttribute(
-    "aria-label",
-    motionPaused ? "Resume decorative motion" : "Pause decorative motion",
-  );
   $("#motion-toggle").innerHTML = motionPaused
-    ? "<span>▶</span> Motion off"
-    : "<span>Ⅱ</span> Motion on";
+    ? '<span aria-hidden="true">▶</span> Motion off'
+    : '<span aria-hidden="true">Ⅱ</span> Motion on';
   requestFrame();
 }
 $("#motion-toggle").addEventListener("click", () => {

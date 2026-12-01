@@ -3889,4 +3889,69 @@ footer a[href="#home"] {
 .portrait-card figcaption div > span {
   color: #454a3f;
 }
-#education-count { color: #4b5043; }
+#education-count {
+  color: #4b5043;
+}
+/* Lighthouse-verified contrast fixes */
+#services span {
+  color: #a4ab98;
+}
+.contact-top > span,
+.contact .socials > span,
+.contact .socials a {
+  color: #150604;
+}
+footer > div > span {
+  color: #a4a39b;
+}
+/* 24px hit targets for the chapter dots (WCAG 2.2 target size), same visual dots */
+.chapter-nav {
+  gap: 0;
+  right: 6px;
+}
+.chapter-nav a {
+  width: 24px;
+  height: 24px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+}
+.chapter-nav a::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #aaa5;
+  box-shadow: 0 0 0 1px #0003;
+}
+.chapter-nav a.current::before {
+  background: #ee4b38;
+  box-shadow: 0 0 0 4px #ee4b3822;
+}
+.chapter-nav span {
+  right: 28px;
+  top: 0;
+}
+/* Comfortable touch targets on phones (≥44px tall, same visual rhythm) */
+@media (max-width: 760px) {
+  header nav a,
+  header nav button,
+  .contact-nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .filters button {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+  .save-button {
+    width: 44px;
+    height: 44px;
+  }
+  .resume-nav {
+    display: none;
+  }
+}

@@ -191,7 +191,12 @@ function validateContent(value, draft = false) {
       value.profile.resume.includes("..")
     )
       validateWebUrl(value.profile.resume, "Résumé");
-    for (const key of ["portraitWebp", "portraitPng"])
+    for (const key of [
+      "portraitWebp",
+      "portraitPng",
+      "portraitSmall",
+      "portraitMedium",
+    ])
       if (value.profile[key] && !validImage(value.profile[key]))
         throw new Error(`${key}: use an assets/ path or direct HTTPS image URL.`);
   }

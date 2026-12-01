@@ -357,16 +357,17 @@ $("#resume").href = data.profile.resume;
 $("#header-resume").href = data.profile.resume;
 // Recruiter brief: every value comes from data.js, nothing is hard-coded here.
 const edu = data.education[0];
+const skillList = (key, n) => (data.skills[key] || []).slice(0, n);
 const glance = [
-  ["Focus", "Aspiring AI/ML engineer", data.page.coreFocus],
+  ["Focus", data.page.roleTitle || data.page.coreFocus, data.page.coreFocus],
   [
     "Studying",
-    edu ? `${edu.degree.replace("B.Tech — ", "B.Tech ")}` : "",
+    edu ? edu.degree : "",
     edu ? `${edu.institution} · ${edu.duration}` : "",
   ],
   [
     "Core stack",
-    [...data.skills.languages.slice(0, 2), ...data.skills.aiml.slice(0, 2)].join(" · "),
+    [...skillList("languages", 2), ...skillList("aiml", 2)].join(" · "),
     `${data.projects.length} projects · ${data.page.dsaCount} DSA problems`,
   ],
   [
@@ -374,7 +375,7 @@ const glance = [
     `${data.certifications.length} certifications`,
     data.achievements[0]?.title || "",
   ],
-];
+].filter(([, value]) => value);
 $("#glance-list").innerHTML = glance
   .map(
     ([k, v, s]) =>

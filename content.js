@@ -54,4 +54,17 @@
     }
     if (image.alt) image.alt = `Portrait of ${portfolio.profile.name}`;
   });
+
+  // Structured data for search engines, generated from data.js (no duplicate copy to maintain).
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: portfolio.profile.name,
+    url: location.origin + location.pathname,
+    jobTitle: portfolio.page.roleTitle || portfolio.page.coreFocus,
+    sameAs: Object.values(portfolio.profile.links || {}),
+  });
+  document.head.append(ld);
 })();
