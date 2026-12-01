@@ -35,7 +35,13 @@
   }
 
   document.querySelectorAll("[data-portrait-webp]").forEach((source) => {
-    if (validPortrait(portfolio.profile.portraitWebp)) {
+    const sized = {
+      sm: portfolio.profile.portraitSmall,
+      md: portfolio.profile.portraitMedium,
+    }[source.dataset.portraitWebp];
+    if (validPortrait(sized)) {
+      source.srcset = sized; // right-sized file keeps the page light
+    } else if (validPortrait(portfolio.profile.portraitWebp)) {
       source.srcset = portfolio.profile.portraitWebp;
     } else {
       source.remove(); // Allows a PNG/JPG-only portrait without an old WebP.
@@ -48,4 +54,17 @@
     }
     if (image.alt) image.alt = `Portrait of ${portfolio.profile.name}`;
   });
+
+  // Structured data for search engines, generated from data.js (no duplicate copy to maintain).
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: portfolio.profile.name,
+    url: location.origin + location.pathname,
+    jobTitle: portfolio.page.roleTitle || portfolio.page.coreFocus,
+    sameAs: Object.values(portfolio.profile.links || {}),
+  });
+  document.head.append(ld);
 })();

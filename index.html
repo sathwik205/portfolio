@@ -9,6 +9,33 @@
       name="description"
       content="Sathwik Sai Veerapuneni — aspiring AI/ML engineer. Explore machine learning projects, intelligent applications, and the curiosity behind the code."
     />
+    <link rel="canonical" href="https://portfolio-six-bice-92.vercel.app/" />
+    <meta name="author" content="Sathwik Sai Veerapuneni" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-six-bice-92.vercel.app/" />
+    <meta property="og:site_name" content="Sathwik Sai Veerapuneni" />
+    <meta property="og:locale" content="en_IN" />
+    <meta
+      property="og:image"
+      content="https://portfolio-six-bice-92.vercel.app/assets/og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sathwik Sai Veerapuneni — AI/ML engineer portfolio with a red sculptural knot"
+    />
+    <meta property="og:title" content="Sathwik Sai Veerapuneni — AI/ML Engineer" />
+    <meta
+      property="og:description"
+      content="Machine learning projects, intelligent applications, and the curiosity behind the code."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://portfolio-six-bice-92.vercel.app/assets/og.jpg"
+    />
+    <link rel="preload" as="image" href="assets/sculpture.webp" type="image/webp" />
     <title>Sathwik — Curiosity, Engineered.</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" /><link
       rel="stylesheet"
@@ -31,7 +58,7 @@
     <div class="reading-progress" aria-hidden="true"><span></span></div>
     <!-- 01. NAVIGATION — content is in data.js -->
     <header>
-      <a class="wordmark" href="#home" aria-label="Sathwik home"
+      <a class="wordmark" href="#home"
         >S<span class="brand-dot">.</span
         ><small
           ><span data-content="profile.shortName">SATHWIK</span><br /><span
@@ -41,7 +68,8 @@
         ></a
       >
       <nav aria-label="Main navigation"
-        ><a href="#projects">Selected work</a><a href="#story">The person</a
+        ><a href="#projects">Work</a><a href="#expertise">Toolkit</a
+        ><a href="#story">About</a><a href="#recognition">Credentials</a
         ><button id="list-nav">My List <span id="list-count">0</span></button></nav
       >
       <div class="nav-tools"
@@ -49,10 +77,12 @@
           ><svg viewBox="0 0 24 24">
             <circle cx="10" cy="10" r="6.5" />
             <path d="m15 15 6 6" /></svg></button
+        ><a class="resume-nav" id="header-resume" target="_blank" rel="noopener"
+          >Résumé <span>↗</span></a
         ><a class="contact-nav" href="#contact">Let’s connect <span>↗</span></a></div
       >
     </header>
-    <main>
+    <main id="main">
       <!-- 02. OPENING / HERO — content is in data.js -->
       <section class="hero" id="home" data-chapter="01 / OPENING">
         <div class="hero-topline"
@@ -82,10 +112,10 @@
           ></div
         >
         <div class="hero-copy"
-          ><a href="#story" class="hero-person" aria-label="Meet Sathwik"
+          ><a href="#story" class="hero-person"
             ><picture
               ><source
-                data-portrait-webp
+                data-portrait-webp="sm"
                 srcset="assets/sathwik.webp"
                 type="image/webp" /><img
                 data-portrait-png
@@ -137,14 +167,10 @@
           ></div
         >
       </section>
-      <div class="ticker" aria-hidden="true"
-        ><div
-          >HUMAN CURIOSITY <span>✳</span> MACHINE INTELLIGENCE
-          <span>✳</span> REAL-WORLD POSSIBILITIES <span>✳</span> HUMAN CURIOSITY
-          <span>✳</span> MACHINE INTELLIGENCE <span>✳</span> REAL-WORLD POSSIBILITIES
-          <span>✳</span></div
-        ></div
-      >
+      <section class="glance" aria-label="At a glance" id="glance">
+        <h2 class="sr-only">At a glance</h2>
+        <dl id="glance-list"></dl>
+      </section>
       <!-- 03. PROJECT COLLECTION — content is in data.js -->
       <section class="catalog" id="projects" data-chapter="02 / SELECTED WORK"
         ><div class="section-heading"
@@ -194,7 +220,7 @@
             ><div class="identity-avatar"
               ><picture
                 ><source
-                  data-portrait-webp
+                  data-portrait-webp="sm"
                   srcset="assets/sathwik.webp"
                   type="image/webp" /><img
                   data-portrait-png
@@ -225,7 +251,7 @@
               ><div class="portrait-frame"
                 ><picture
                   ><source
-                    data-portrait-webp
+                    data-portrait-webp="md"
                     srcset="assets/sathwik.webp"
                     type="image/webp" /><img
                     data-portrait-png
@@ -332,18 +358,19 @@
     <button
       id="motion-toggle"
       class="motion-toggle"
-      aria-pressed="false"
-      aria-label="Pause decorative motion"
-      ><span>Ⅱ</span> Motion on</button
+      title="Pause or resume decorative motion"
+      ><span aria-hidden="true">Ⅱ</span> Motion on</button
     >
     <footer
-      ><a href="#home" class="footer-brand"
-        ><span data-content="profile.shortName" class="footer-name">SATHWIK</span
+      ><a href="#home" class="footer-brand" aria-label="Sathwik, back to top"
+        ><span aria-hidden="true" data-content="profile.shortName" class="footer-name"
+          >SATHWIK</span
         ><span>✳</span></a
       ><div
         ><span>A little cinema. A lot of curiosity.</span
         ><a href="#home">BACK TO TOP ↑</a></div
       ></footer
+    ><nav class="dock" aria-label="Quick actions" id="dock"></nav
     ><div id="toast" role="status"></div>
     <!-- 08. DIALOGS — content is in data.js -->
     <dialog id="project-dialog" aria-labelledby="detail-title"
@@ -355,7 +382,7 @@
       ><div class="intro-content"
         ><picture class="intro-portrait"
           ><source
-            data-portrait-webp
+            data-portrait-webp="sm"
             srcset="assets/sathwik.webp"
             type="image/webp" /><img
             data-portrait-png
@@ -406,6 +433,20 @@
       ></dialog
     >
     <noscript
+      ><ul class="noscript-note"
+        ><li
+          ><a href="https://github.com/sathwik205/Advanced-Customer-Segmentation"
+            >Advanced Customer Segmentation</a
+          ></li
+        ><li
+          ><a href="https://github.com/sathwik205/Family-Health-Tracker"
+            >Family Health AI Tracker</a
+          ></li
+        ><li
+          ><a href="https://github.com/sathwik205/Pollution-Level-Categorization"
+            >Pollution Level Categorization</a
+          ></li
+        ></ul
       ><p class="noscript-note"
         >For project interactions, enable JavaScript. You can still reach Sathwik at
         <a href="mailto:veerapunenisathwik@gmail.com">veerapunenisathwik@gmail.com</a

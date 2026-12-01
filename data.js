@@ -22,7 +22,9 @@ window.PORTFOLIO = {
     "surname": "Veerapuneni",
     "initials": "SV",
     "portraitWebp": "assets/sathwik.webp",
-    "portraitPng": "assets/sathwik.png"
+    "portraitPng": "assets/sathwik.png",
+    "portraitSmall": "assets/sathwik-160.webp",
+    "portraitMedium": "assets/sathwik-800.webp"
   },
   "page": {
     "heroStatus": "AI / ML · ENGINEER IN THE MAKING",
@@ -35,6 +37,7 @@ window.PORTFOLIO = {
     "introBiography": "I’m Sathwik, a Computer Science & Engineering student specializing in ML/AI at Lovely Professional University. I enjoy turning complex data into practical, intelligent applications.",
     "dsaCount": "100+",
     "coreFocus": "AI / ML",
+    "roleTitle": "Aspiring AI/ML engineer",
     "quote": "Engineering intelligent systems\nbeyond boundaries.",
     "services": [
       "Machine learning solutions",

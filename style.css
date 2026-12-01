@@ -6,7 +6,7 @@
   --bg: #101010;
   --panel: #191919;
   --ink: #f0eee9;
-  --muted: #92918b;
+  --muted: #a9a8a1;
   --red: #ef4938;
   --line: #ffffff1a;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
@@ -25,7 +25,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    "Inter",
+    "Helvetica Neue",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
@@ -113,13 +121,18 @@ em {
 }
 .eyebrow {
   font:
-    10px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.8px;
   margin-bottom: 22px;
 }
 .eyebrow.small {
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 1.6px;
   color: var(--red);
   margin-bottom: 22px;
@@ -242,7 +255,7 @@ header {
   margin-left: 1px;
 }
 .wordmark small {
-  font-size: 8px;
+  font-size: 10.5px;
   line-height: 1.4;
   letter-spacing: 1px;
   margin-left: 18px;
@@ -267,7 +280,7 @@ nav .active {
 }
 #list-count {
   color: #6f6e68;
-  font-size: 9px;
+  font-size: 10.5px;
   margin-left: 3px;
 }
 .nav-tools {
@@ -318,7 +331,12 @@ nav .active {
   justify-content: space-between;
   color: #898a83;
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
 }
@@ -343,7 +361,7 @@ nav .active {
 .hero-copy > .eyebrow {
   color: #b7b4ab;
   margin-bottom: 27px;
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 2px;
 }
 .hero h1 {
@@ -389,7 +407,7 @@ nav .active {
   animation: fade-up 0.9s 1s both;
 }
 .play-icon {
-  font-size: 9px !important;
+  font-size: 10.5px !important;
 }
 .hero-art {
   position: absolute;
@@ -449,7 +467,12 @@ nav .active {
   bottom: 9%;
   left: 27%;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #8b756a;
@@ -463,7 +486,12 @@ nav .active {
   padding: 16px 20px;
   transform: rotate(-5deg);
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
   box-shadow: 0 15px 30px #0003;
@@ -479,7 +507,7 @@ nav .active {
 .art-tag span {
   display: block;
   color: #807871;
-  font-size: 7px;
+  font-size: 10.5px;
   margin-top: 10px;
   letter-spacing: 0;
 }
@@ -497,7 +525,12 @@ nav .active {
 }
 .hero-edition {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #aaa89f;
   letter-spacing: 1px;
@@ -507,7 +540,7 @@ nav .active {
 .hero-edition b {
   font-weight: 400;
   color: #5f615a;
-  font-size: 6px;
+  font-size: 10.5px;
 }
 .hero-stat {
   display: flex;
@@ -521,7 +554,12 @@ nav .active {
 }
 .hero-stat > span {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #807f78;
   line-height: 1.6;
@@ -532,7 +570,12 @@ nav .active {
   align-items: center;
   gap: 20px;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   line-height: 1.6;
   color: #95938b;
@@ -594,7 +637,12 @@ nav .active {
 }
 .feature-meta {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #cfb391;
@@ -649,7 +697,12 @@ nav .active {
   left: 30px;
   z-index: 2;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
   color: #ffffff80;
@@ -666,7 +719,12 @@ nav .active {
 }
 .feature-controls span {
   font:
-    9px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
 }
 .feature-controls button {
@@ -699,7 +757,7 @@ nav .active {
   margin: 0;
 }
 .collection-heading h3 > span {
-  font: 9px monospace;
+  font: 10.5px monospace;
   color: #777;
   margin-left: 5px;
 }
@@ -714,7 +772,7 @@ nav .active {
   border: 1px solid transparent;
   border-radius: 25px;
   padding: 8px 12px;
-  font-size: 9px;
+  font-size: 10.5px;
 }
 .filters button.selected {
   border-color: #ffffff40;
@@ -775,7 +833,12 @@ nav .active {
   left: 20px;
   z-index: 2;
   font:
-    6px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.7px;
   display: flex;
@@ -797,7 +860,12 @@ nav .active {
 }
 .poster-copy small {
   font:
-    6px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.4px;
   line-height: 1.6;
@@ -823,7 +891,7 @@ nav .active {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 8px;
+  font-size: 10.5px;
 }
 .poster:hover .poster-copy {
   transform: translateY(-4px);
@@ -840,7 +908,12 @@ nav .active {
 }
 .card-info .number {
   font:
-    10px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #6e6c64;
 }
@@ -851,7 +924,7 @@ nav .active {
   font-weight: 500;
 }
 .card-info p {
-  font-size: 8px;
+  font-size: 10.5px;
   line-height: 1.5;
   color: #7d7c72;
   margin: 0;
@@ -878,7 +951,12 @@ nav .active {
   padding-top: 18px;
   margin-top: 23px;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #686b62;
   line-height: 1.7;
@@ -892,7 +970,7 @@ nav .active {
   flex-wrap: wrap;
 }
 .chips span {
-  font-size: 8px;
+  font-size: 10.5px;
   padding: 6px 9px;
   border: 1px solid #ffffff1c;
   border-radius: 2px;
@@ -971,7 +1049,7 @@ nav .active {
   margin-bottom: 7px;
 }
 .identity-card small {
-  font-size: 9px;
+  font-size: 10.5px;
   color: #8a8879;
 }
 .story .text-link {
@@ -995,7 +1073,12 @@ nav .active {
 }
 .episode-heading > span {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #787e6e;
 }
@@ -1012,13 +1095,23 @@ nav .active {
 }
 .episode > span {
   font:
-    12px "Courier New",
+    12px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #a4aa94;
 }
 .episode small {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #919680;
 }
@@ -1028,7 +1121,7 @@ nav .active {
   font-weight: 500;
 }
 .episode p {
-  font-size: 10px;
+  font-size: 10.5px;
   color: #777d6b;
   line-height: 1.7;
   margin: 0;
@@ -1089,7 +1182,12 @@ nav .active {
 }
 .skill-group h3 > span {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #9f9174;
 }
@@ -1104,7 +1202,7 @@ nav .active {
   align-content: start;
 }
 .skill-group .chips span {
-  font-size: 8px;
+  font-size: 10.5px;
   padding: 5px 7px;
 }
 .skill-visual {
@@ -1185,7 +1283,12 @@ nav .active {
 }
 .stack-detail-label {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #a89c7d;
@@ -1208,7 +1311,7 @@ nav .active {
   gap: 18px;
   padding-top: 30px;
   color: #686f5d;
-  font-size: 9px;
+  font-size: 10.5px;
 }
 .services > span:before {
   content: "↗";
@@ -1262,7 +1365,12 @@ nav .active {
 }
 .achievement small {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #9e936f;
 }
@@ -1309,14 +1417,19 @@ nav .active {
   margin: 0 0 10px;
 }
 .certificate p {
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1.8;
   color: #727c66;
   margin-bottom: 0;
 }
 .certificate small {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   display: block;
   margin-top: 20px;
@@ -1337,14 +1450,19 @@ nav .active {
   margin-bottom: 45px;
 }
 .contact-top .eyebrow.small {
-  color: #512219;
+  color: #2e120c;
   margin: 0;
 }
 .contact-top > span {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
-  color: #883527;
+  color: #4a1d14;
   letter-spacing: 1px;
 }
 .contact h2 {
@@ -1364,7 +1482,7 @@ nav .active {
   top: -15%;
   font-size: 130px;
   font-weight: 400;
-  color: #a33326;
+  color: #5a2017;
   animation: star-turn 30s linear infinite;
 }
 .contact-bottom {
@@ -1379,7 +1497,7 @@ nav .active {
   font-size: 12px;
   line-height: 1.9;
   margin: 0;
-  color: #70271d;
+  color: #3a170f;
 }
 .contact .primary {
   background: #25120e;
@@ -1402,7 +1520,7 @@ nav .active {
   margin-top: 50px;
   padding-top: 23px;
   border-top: 1px solid #5b21193b;
-  font-size: 10px;
+  font-size: 10.5px;
   color: #67261c;
 }
 .socials > span:last-child {
@@ -1434,7 +1552,12 @@ footer > div {
   border-top: 1px solid var(--line);
   padding-top: 20px;
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #595e51;
   gap: 20px;
@@ -1495,7 +1618,12 @@ body.dialog-open {
 }
 .detail-meta {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #c6b08b;
@@ -1540,12 +1668,17 @@ body.dialog-open {
 }
 .metric-row small {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #909381;
 }
 .metric-note {
-  font-size: 9px !important;
+  font-size: 10.5px !important;
   color: #606b56 !important;
 }
 .search-heading {
@@ -1586,13 +1719,18 @@ body.dialog-open {
 }
 .search-result span {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #868b78;
   flex-shrink: 0;
 }
 .search-hint {
-  font-size: 10px;
+  font-size: 10.5px;
   padding: 15px 30px 20px;
 }
 .intro-content {
@@ -1623,7 +1761,12 @@ body.dialog-open {
 }
 .intro-facts span {
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
   color: #888e79;
@@ -1650,7 +1793,12 @@ body.dialog-open {
 }
 .intro-project > span:first-child {
   font:
-    9px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   color: #b09772;
 }
@@ -1661,7 +1809,7 @@ body.dialog-open {
   display: block;
 }
 .intro-project small {
-  font-size: 9px;
+  font-size: 10.5px;
   line-height: 1.7;
   color: #7c826d;
   display: block;
@@ -1721,7 +1869,7 @@ body.dialog-open {
   right: 15px;
   top: -8px;
   white-space: nowrap;
-  font-size: 9px;
+  font-size: 10.5px;
   padding: 6px 10px;
   background: #151713e8;
   opacity: 0;
@@ -1740,14 +1888,19 @@ body.dialog-open {
   position: fixed;
   right: 15px;
   bottom: 15px;
-  border: 1px solid #aaa3;
+  border: 1px solid #aaa5;
   border-radius: 30px;
   background: #151713dc;
   color: #b0af9f;
   padding: 9px 12px;
   z-index: 20;
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
 }
 .motion-toggle > span {
@@ -1805,7 +1958,12 @@ body.dialog-open {
 .entrance-title small {
   display: block;
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 5px;
   margin-top: 15px;
@@ -2055,7 +2213,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 12px;
   }
   .hero .button {
-    font-size: 10px;
+    font-size: 10.5px;
     padding: 13px 16px;
     gap: 13px;
   }
@@ -2066,7 +2224,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 28px;
   }
   .hero-stat > span {
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .scroll-cue {
     margin-left: 0;
@@ -2075,7 +2233,7 @@ body.motion-paused .sculpture-wrap {
     gap: 20px;
   }
   .section-aside {
-    font-size: 10px;
+    font-size: 10.5px;
   }
   .feature-copy {
     padding: 30px;
@@ -2109,17 +2267,17 @@ body.motion-paused .sculpture-wrap {
     padding: 14px;
   }
   .skill-group h3 {
-    font-size: 10px;
+    font-size: 10.5px;
     gap: 6px;
   }
   .skill-group h3 > span {
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .skill-visual {
     height: 120px;
   }
   .skill-group .chips span {
-    font-size: 7px;
+    font-size: 10.5px;
   }
   .achievement {
     padding: 28px 23px;
@@ -2160,7 +2318,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 11px;
   }
   .eyebrow.small {
-    font-size: 8px;
+    font-size: 10.5px;
     margin-bottom: 20px;
   }
   header {
@@ -2172,7 +2330,7 @@ body.motion-paused .sculpture-wrap {
     letter-spacing: -4px;
   }
   .wordmark small {
-    font-size: 6px;
+    font-size: 10.5px;
     letter-spacing: 0.7px;
     margin-left: 14px;
   }
@@ -2183,16 +2341,16 @@ body.motion-paused .sculpture-wrap {
     top: 103px;
     gap: 25px;
     z-index: 5;
-    font-size: 10px;
+    font-size: 10.5px;
   }
   nav button {
-    font-size: 10px;
+    font-size: 10.5px;
   }
   .nav-tools {
     gap: 12px;
   }
   .contact-nav {
-    font-size: 9px;
+    font-size: 10.5px;
   }
   .contact-nav span {
     margin-left: 8px;
@@ -2211,7 +2369,7 @@ body.motion-paused .sculpture-wrap {
     top: 60px;
     left: 6%;
     right: 6%;
-    font-size: 6px;
+    font-size: 10.5px;
     letter-spacing: 0.5px;
   }
   .hero-topline > span:last-child {
@@ -2224,7 +2382,7 @@ body.motion-paused .sculpture-wrap {
     opacity: 1 !important;
   }
   .hero-copy > .eyebrow {
-    font-size: 7px;
+    font-size: 10.5px;
     letter-spacing: 1.6px;
     margin-bottom: 22px;
   }
@@ -2243,7 +2401,7 @@ body.motion-paused .sculpture-wrap {
     max-width: 340px;
   }
   .hero .button {
-    font-size: 10px;
+    font-size: 10.5px;
     min-height: 43px;
     padding: 13px 14px;
     gap: 12px;
@@ -2265,13 +2423,13 @@ body.motion-paused .sculpture-wrap {
     right: 0;
     top: 67%;
     padding: 12px;
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .art-tag span {
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .art-coordinate {
-    font-size: 5px;
+    font-size: 10.5px;
     left: 21%;
     bottom: 3%;
   }
@@ -2298,12 +2456,12 @@ body.motion-paused .sculpture-wrap {
     font-size: 24px;
   }
   .hero-stat > span {
-    font-size: 5px;
+    font-size: 10.5px;
   }
   .scroll-cue {
     margin-left: auto;
     gap: 10px;
-    font-size: 5px;
+    font-size: 10.5px;
   }
   .scroll-cue i {
     width: 29px;
@@ -2314,7 +2472,7 @@ body.motion-paused .sculpture-wrap {
     padding: 14px 0;
   }
   .ticker > div {
-    font-size: 8px;
+    font-size: 10.5px;
     gap: 30px;
     letter-spacing: 1.5px;
   }
@@ -2329,7 +2487,7 @@ body.motion-paused .sculpture-wrap {
     padding: 30px;
   }
   .feature-meta {
-    font-size: 7px;
+    font-size: 10.5px;
     margin-bottom: 20px;
   }
   .feature-copy h3 {
@@ -2355,7 +2513,7 @@ body.motion-paused .sculpture-wrap {
   .visual-caption {
     left: 20px;
     bottom: 25px;
-    font-size: 5px;
+    font-size: 10.5px;
   }
   .collection-heading {
     align-items: flex-start;
@@ -2368,7 +2526,7 @@ body.motion-paused .sculpture-wrap {
   }
   .filters button {
     padding: 7px 10px;
-    font-size: 8px;
+    font-size: 10.5px;
   }
   .project-grid {
     display: flex;
@@ -2396,10 +2554,10 @@ body.motion-paused .sculpture-wrap {
     font-size: 11px;
   }
   .card-info p {
-    font-size: 8px;
+    font-size: 10.5px;
   }
   .gallery-footer {
-    font-size: 7px;
+    font-size: 10.5px;
   }
   .gallery-footer > span:last-child {
     display: none;
@@ -2449,7 +2607,7 @@ body.motion-paused .sculpture-wrap {
     padding: 15px;
   }
   .skill-group h3 {
-    font-size: 10px;
+    font-size: 10.5px;
     min-height: 30px;
     line-height: 1.6;
     margin-top: 15px;
@@ -2458,7 +2616,7 @@ body.motion-paused .sculpture-wrap {
     display: none;
   }
   .skill-group .chips span {
-    font-size: 7px;
+    font-size: 10.5px;
     padding: 5px;
   }
   .stack-detail {
@@ -2471,7 +2629,7 @@ body.motion-paused .sculpture-wrap {
   .services {
     flex-wrap: wrap;
     gap: 18px 10px;
-    font-size: 8px;
+    font-size: 10.5px;
     line-height: 1.6;
   }
   .services > span {
@@ -2492,7 +2650,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 13px;
   }
   .achievement p {
-    font-size: 10px;
+    font-size: 10.5px;
   }
   .cert-grid {
     grid-template-columns: 1fr;
@@ -2520,10 +2678,10 @@ body.motion-paused .sculpture-wrap {
     margin-bottom: 40px;
   }
   .contact-top .eyebrow.small {
-    font-size: 7px;
+    font-size: 10.5px;
   }
   .contact-top > span {
-    font-size: 5px;
+    font-size: 10.5px;
     letter-spacing: 0.5px;
   }
   .contact h2 {
@@ -2554,7 +2712,7 @@ body.motion-paused .sculpture-wrap {
   .socials {
     gap: 20px;
     flex-wrap: wrap;
-    font-size: 9px;
+    font-size: 10.5px;
     margin-top: 30px;
   }
   .socials > span:last-child {
@@ -2564,7 +2722,7 @@ body.motion-paused .sculpture-wrap {
     display: none;
   }
   .motion-toggle {
-    font-size: 7px;
+    font-size: 10.5px;
     right: 10px;
     bottom: 10px;
     padding: 8px 10px;
@@ -2607,16 +2765,16 @@ body.motion-paused .sculpture-wrap {
     gap: 35px;
   }
   .intro-facts span {
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .intro-project strong {
     font-size: 11px;
   }
   .intro-project small {
-    font-size: 8px;
+    font-size: 10.5px;
   }
   .intro-content .button {
-    font-size: 10px;
+    font-size: 10.5px;
     padding: 12px 15px;
   }
   .search-heading {
@@ -2637,7 +2795,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 11px;
   }
   .search-result span {
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .search-hint {
     padding: 15px 25px;
@@ -2653,10 +2811,10 @@ body.motion-paused .sculpture-wrap {
   }
   footer > div {
     margin-top: 25px;
-    font-size: 6px;
+    font-size: 10.5px;
   }
   .entrance-title small {
-    font-size: 6px;
+    font-size: 10.5px;
     letter-spacing: 3px;
   }
 }
@@ -2669,7 +2827,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 65px;
   }
   .hero .button {
-    font-size: 9px;
+    font-size: 10.5px;
     padding: 12px 11px;
     gap: 8px;
   }
@@ -2678,7 +2836,7 @@ body.motion-paused .sculpture-wrap {
     bottom: 95px;
   }
   .hero-description {
-    font-size: 10px;
+    font-size: 10.5px;
   }
   .contact-nav {
     display: none;
@@ -2699,7 +2857,7 @@ body.motion-paused .sculpture-wrap {
     font-size: 30px;
   }
   .filters button {
-    font-size: 7px;
+    font-size: 10.5px;
     padding: 7px;
   }
   .contact h2 {
@@ -2833,7 +2991,7 @@ body:has(dialog:modal):before {
   font-size: 27px;
 }
 .studio .wordmark > span {
-  font-size: 7px;
+  font-size: 10.5px;
 }
 .sculpture-wrap picture {
   display: block;
@@ -2850,7 +3008,12 @@ body:has(dialog:modal):before {
 }
 .case-study h3 {
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #c3af8a;
@@ -2875,7 +3038,12 @@ body:has(dialog:modal):before {
   gap: 13px;
   margin-bottom: 25px;
   font:
-    8px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.3px;
 }
@@ -2901,7 +3069,7 @@ body:has(dialog:modal):before {
 }
 .hero-person small {
   display: block;
-  font-size: 6px;
+  font-size: 10.5px;
   color: #74776b;
   letter-spacing: 1px;
   margin-top: 7px;
@@ -3003,7 +3171,12 @@ body:has(dialog:modal):before {
   left: 13px;
   top: 14px;
   font:
-    6px/1.8 "Courier New",
+    10.5px/1.8 ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #7a7e71;
@@ -3026,7 +3199,12 @@ body:has(dialog:modal):before {
 .portrait-card figcaption div > span {
   display: block;
   font:
-    5px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.1px;
   color: #878c79;
@@ -3041,7 +3219,12 @@ body:has(dialog:modal):before {
 }
 .portrait-hint {
   font:
-    6px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1.5px;
   color: #969b86;
@@ -3085,7 +3268,12 @@ body:has(dialog:modal):before {
   display: grid;
   place-items: center;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
   box-shadow: 0 5px 25px #0002;
@@ -3143,15 +3331,15 @@ body:has(dialog:modal):before {
     font-size: 27px;
   }
   .portrait-card figcaption div > span {
-    font-size: 5px;
+    font-size: 10.5px;
   }
   .hero-person {
-    font-size: 7px;
+    font-size: 10.5px;
     gap: 10px;
     margin-bottom: 22px;
   }
   .hero-person small {
-    font-size: 5px;
+    font-size: 10.5px;
   }
   .hero-person picture {
     width: 36px;
@@ -3241,7 +3429,12 @@ body:has(dialog:modal):before {
   z-index: 20;
   pointer-events: none;
   font:
-    7px "Courier New",
+    10.5px ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    "Courier New",
     monospace;
   letter-spacing: 1px;
   color: #b3ada1;
@@ -3304,4 +3497,461 @@ body:has(dialog:modal):before {
 .motion-paused .feature-copy,
 .motion-paused .feature-visual {
   animation: none !important;
+}
+
+/* ---- Premium polish pass: legibility, hierarchy, focus, motion ---- */
+body {
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga";
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* keep the fixed motion pill clear of the hero scroll cue */
+.motion-toggle {
+  bottom: 18px;
+  right: 18px;
+}
+@media (min-width: 761px) {
+  .hero-bottom {
+    padding-right: 150px;
+  }
+}
+/* stronger, consistent keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* active chapter link in the header */
+header nav a[aria-current="true"] {
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--red);
+}
+/* nicer scrollbar + selection polish */
+html {
+  scrollbar-color: #3a3a38 var(--bg);
+  scrollbar-width: thin;
+}
+@media (hover: hover) {
+  .project-card,
+  .achievement,
+  .cert {
+    transition:
+      transform 0.45s var(--ease),
+      border-color 0.3s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover {
+    transform: none;
+  }
+}
+@media (min-width: 761px) {
+  .hero-bottom {
+    padding-bottom: 34px;
+  }
+  .hero-edition {
+    color: #b3b1a8;
+  }
+}
+
+/* ---- Recruiter-first layer ---- */
+html {
+  scroll-padding-top: 84px;
+}
+@media (min-width: 761px) {
+  header {
+    position: sticky;
+    top: 0;
+    transition:
+      height 0.35s var(--ease),
+      background 0.3s;
+    backdrop-filter: blur(14px);
+    background: #101010e6;
+  }
+  header.condensed {
+    height: 68px;
+    border-bottom-color: #ffffff26;
+  }
+}
+.resume-nav {
+  font-size: 13px;
+  padding: 9px 16px;
+  border: 1px solid #ffffff3a;
+  border-radius: 40px;
+  margin-right: 10px;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.resume-nav:hover {
+  border-color: var(--red);
+  background: #ef493818;
+}
+@media (max-width: 1100px) {
+  .resume-nav {
+    display: none;
+  }
+}
+nav a.active {
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--red);
+}
+
+/* At-a-glance brief replaces the decorative ticker */
+.glance {
+  border-block: 1px solid var(--line);
+  background: #151513;
+}
+.glance dl {
+  margin: 0;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.glance dl > div {
+  padding: 30px 28px 30px 0;
+  border-right: 1px solid var(--line);
+  margin-right: 28px;
+}
+.glance dl > div:last-child {
+  border: 0;
+  margin: 0;
+}
+.glance dt {
+  font:
+    11px ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.glance dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.glance dd small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .glance dl {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px;
+  }
+  .glance dl > div {
+    padding: 22px 14px 22px 0;
+    margin-right: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .glance dl > div:nth-child(2n) {
+    border-right: 0;
+    margin-right: 0;
+    padding-left: 4px;
+  }
+  .glance dl > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .glance dd {
+    font-size: 15px;
+  }
+}
+
+/* Case-study storytelling */
+.feature-question {
+  border-left: 2px solid var(--red);
+  padding-left: 14px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.feature-question b {
+  display: block;
+  font:
+    10.5px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.case-flow {
+  display: grid;
+  gap: 0;
+  border-left: 1px solid #ffffff26;
+  margin: 22px 0 8px 6px;
+}
+.case-flow section {
+  position: relative;
+  padding: 0 0 18px 24px;
+}
+.case-flow section::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.case-flow h3 i {
+  font-style: normal;
+  color: var(--red);
+  margin-right: 8px;
+}
+.detail-body .button small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+/* Mobile action dock: résumé, code and contact are always one tap away */
+.dock {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    top: auto;
+    height: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 30;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid #ffffff2a;
+    border-radius: 16px;
+    background: #141413ee;
+    backdrop-filter: blur(14px);
+    transform: translateY(150%);
+    transition: transform 0.4s var(--ease);
+  }
+  body.dock-visible .dock {
+    transform: none;
+  }
+  body.dialog-open .dock {
+    display: none;
+  }
+  .dock a {
+    text-align: center;
+    padding: 12px 4px;
+    font-size: 13px;
+    border-radius: 11px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .dock a.primary {
+    background: var(--ink);
+    color: #101010;
+    font-weight: 600;
+  }
+  .motion-toggle {
+    bottom: 76px;
+  }
+  footer {
+    padding-bottom: 90px;
+  }
+}
+.noscript-note {
+  padding: 20px 6%;
+}
+
+/* Contrast + reading comfort (audited: WCAG AA 4.5:1 body, 3:1 large) */
+.story-title > p:not(.eyebrow) {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #454a3f;
+  max-width: 480px;
+}
+.story .eyebrow.small,
+.portrait-hint,
+.episode > span,
+.episode small {
+  color: #565b4b;
+}
+.story-note p {
+  color: #4d5a40;
+}
+.story h2 em {
+  color: #565a4c;
+}
+.socials {
+  font-size: 13px;
+  color: #2e120c;
+}
+.contact .button.secondary {
+  color: #2e120c;
+  border-color: #2e120c80;
+}
+#list-count,
+.hero-person small,
+.hero-edition b,
+.filters button:not(.selected),
+.number {
+  color: #aeada5;
+}
+.card-info p,
+.episode p {
+  font-size: 13px;
+}
+.story .episode > span,
+.story .episode small,
+.story .episode p,
+.story .identity-card small {
+  color: #4b5043;
+}
+#collection-count {
+  color: #b4b3ab;
+}
+.contact .eyebrow.small,
+.contact .socials a,
+.contact .button.secondary {
+  color: #150604;
+}
+.poster-copy h3 {
+  overflow-wrap: normal;
+  hyphens: none;
+}
+@media (max-width: 760px) {
+  .poster-copy h3 {
+    font-size: clamp(28px, 8.6vw, 40px);
+    letter-spacing: -1.5px;
+  }
+}
+.card-info .number,
+.gallery-footer span,
+footer a[href="#home"] {
+  color: #aeada5;
+}
+.certificate p {
+  color: #a3ad95;
+}
+@media (max-width: 760px) {
+  .poster-copy h3 {
+    font-size: clamp(26px, 7.8vw, 36px);
+  }
+}
+.case-flow {
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  border-left: 0;
+  margin: 24px 0 8px;
+}
+.case-flow section {
+  padding: 18px 0 0;
+  border-top: 1px solid #ffffff2e;
+}
+.case-flow section::before {
+  left: 0;
+  top: -5px;
+}
+@media (max-width: 760px) {
+  .case-flow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+.portrait-card figcaption span,
+.portrait-caption span {
+  color: #4f5546;
+}
+.contact-bottom p {
+  color: #150604;
+}
+.portrait-card figcaption div > span {
+  color: #454a3f;
+}
+#education-count {
+  color: #4b5043;
+}
+/* Lighthouse-verified contrast fixes */
+#services span {
+  color: #a4ab98;
+}
+.contact-top > span,
+.contact .socials > span,
+.contact .socials a {
+  color: #150604;
+}
+footer > div > span {
+  color: #a4a39b;
+}
+/* 24px hit targets for the chapter dots (WCAG 2.2 target size), same visual dots */
+.chapter-nav {
+  gap: 0;
+  right: 6px;
+}
+.chapter-nav a {
+  width: 24px;
+  height: 24px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+}
+.chapter-nav a::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #aaa5;
+  box-shadow: 0 0 0 1px #0003;
+}
+.chapter-nav a.current::before {
+  background: #ee4b38;
+  box-shadow: 0 0 0 4px #ee4b3822;
+}
+.chapter-nav span {
+  right: 28px;
+  top: 0;
+}
+/* Comfortable touch targets on phones (≥44px tall, same visual rhythm) */
+@media (max-width: 760px) {
+  header nav a,
+  header nav button,
+  .contact-nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .filters button {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+  .save-button {
+    width: 44px;
+    height: 44px;
+  }
+  .resume-nav {
+    display: none;
+  }
 }

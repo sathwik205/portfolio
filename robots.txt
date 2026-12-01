@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-six-bice-92.vercel.app/sitemap.xml
