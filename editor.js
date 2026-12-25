@@ -13,7 +13,7 @@ let content = clone(window.PORTFOLIO),
   selected = 0,
   dirty = false,
   draftNotice = "";
-const key = "sathwik-portfolio-studio-v3";
+const key = "sathwik-portfolio-studio-v4";
 // Drafts now contain the whole portfolio, not only projects.
 
 function validateProjects(projects) {
@@ -42,7 +42,7 @@ function validateProjects(projects) {
     for (const field of [
       "problem",
       "approach",
-      "posterTitle",
+      "credit",
       "tag",
       "github",
       "live",
@@ -270,7 +270,7 @@ function preview() {
     ${p.image && validImage(p.image)
       ? /* HTML */ `<img src="${escapeHTML(p.image)}" alt="" loading="lazy" />`
       : ""}<small>${escapeHTML(p.tag || "YOUR NEXT PROJECT")}</small>
-    <h3>${escapeHTML(p.posterTitle || p.title || "Your next idea.")}</h3>
+    <h3>${escapeHTML(p.title || "Your next idea.")}</h3>
   </div>`;
 }
 function show() {
@@ -284,7 +284,7 @@ function show() {
     "problem",
     "approach",
     "category",
-    "posterTitle",
+    "credit",
     "artwork",
     "description",
     "tag",
@@ -302,7 +302,7 @@ function show() {
         .map(([k, v]) => `${k}: ${v}`)
         .join("\n");
     if (name === "category") value = p.category || "ml";
-    if (name === "artwork") value = p.artwork || "clusters";
+    if (name === "artwork") value = p.artwork || "kolam";
     qs("#project-form").elements[name].value = value;
   }
   qs("#form-title").textContent = `Edit project ${selected + 1}`;
@@ -317,7 +317,7 @@ function readForm() {
     "problem",
     "approach",
     "category",
-    "posterTitle",
+    "credit",
     "artwork",
     "description",
     "tag",
@@ -382,9 +382,8 @@ qs("#new-project").addEventListener("click", () => {
   content.projects.push({
     id: "project-" + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36)),
     title: "New project",
-    posterTitle: "YOUR NEXT\nBIG IDEA.",
     category: "ml",
-    artwork: "clusters",
+    artwork: "kolam",
     description: "",
     tag: "",
     tech: [],
@@ -434,7 +433,7 @@ qs("#export").addEventListener("click", () => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     dirty = false;
     status(
-      "Downloaded data.js. Replace your existing file and redeploy, or send it in this chat to update the hosted site.",
+      "Downloaded data.js. Replace your existing file and redeploy.",
     );
   } catch (error) {
     status(error.message);

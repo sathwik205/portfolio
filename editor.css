@@ -425,3 +425,6 @@
     font-size: 11px;
   }
 }
+
+/* Small headings must not inherit the tight spacing of the big one. */
+main h2, main h3 { letter-spacing: -0.01em; }

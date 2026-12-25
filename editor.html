@@ -6,7 +6,7 @@
       content="width=device-width,initial-scale=1" /><meta
       name="robots"
       content="noindex" /><title>Portfolio Studio | Sathwik</title
-    ><link rel="stylesheet" href="style.css" /><link
+    ><link rel="stylesheet" href="editor-base.css" /><link
       rel="stylesheet"
       href="editor.css" /><script src="data.js" defer></script
     ><script src="editor.js" defer></script
@@ -80,21 +80,21 @@
                   ><option value="other">Other / software</option></select
                 ></label
               ><label
-                >Poster headline
-                <textarea
-                  name="posterTitle"
-                  rows="2"
-                  maxlength="80"
-                  placeholder="Short headline; Enter makes a new line"
-                ></textarea></label
+                >Credit line (optional)
+                <input
+                  name="credit"
+                  maxlength="120"
+                  placeholder="Team project. I built the model." /></label
               ><label
-                >Artwork style
+                >Drawing
                 <select name="artwork"
-                  ><option value="clusters">Purple / data clusters</option
-                  ><option value="pulse">Teal / health pulse</option
-                  ><option value="city">Green / city landscape</option></select
+                  ><option value="kolam">Kolam drawn from the title</option
+                  ><option value="leaf">Live demo: leaf network</option
+                  ><option value="clusters">Live demo: customer groups</option
+                  ><option value="pulse">Live demo: pulse</option
+                  ><option value="city">Live demo: air quality</option></select
                 ><span class="field-hint"
-                  >Used when no cover image is supplied.</span
+                  >Each live demo can be used once. New projects get a kolam, or your cover image.</span
                 ></label
               ><label class="wide"
                 >Description
@@ -123,7 +123,6 @@
                 >Project tag
                 <input
                   name="tag"
-                  required
                   maxlength="70"
                   placeholder="Computer Vision | Classification" /></label
               ><label
@@ -188,7 +187,7 @@
             ><span>02</span><h3>Replace one file</h3
             ><p
               >In your downloaded source folder, replace data.js. Keep index.html,
-              script.js and style.css. Open index.html to review.</p
+              the js folder and style.css. Open index.html to review.</p
             ></article
           ><article
             ><span>03</span><h3>Publish the update</h3

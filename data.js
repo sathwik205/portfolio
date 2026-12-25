@@ -27,11 +27,11 @@ window.PORTFOLIO = {
     "portraitMedium": "assets/sathwik-800.webp"
   },
   "page": {
-    "heroStatus": "AI / ML · ENGINEER IN THE MAKING",
-    "headlineStart": "Built on",
-    "headlineMain": "curiosity",
-    "headlineAccent": "Powered by AI.",
-    "heroDescription": "I turn data into decisions and ideas into intelligent systems.\nExplore the experiments. Meet the mind behind them.",
+    "heroStatus": "AI/ML engineer in training",
+    "headlineStart": "Sathwik",
+    "headlineMain": "connects",
+    "headlineAccent": "the dots.",
+    "heroDescription": "I’m a computer science student at Lovely Professional University, specializing in machine learning. I take scattered data and find the line that runs through it.",
     "identityTagline": "Problem solver. Builder. Perpetual learner.",
     "biography": "Aspiring AI/ML Engineer with a strong foundation in Machine Learning, Data Structures, and Object-Oriented Programming. Passionate about building intelligent systems and solving real-world problems through data-driven approaches.",
     "introBiography": "I’m Sathwik, a Computer Science & Engineering student specializing in ML/AI at Lovely Professional University. I enjoy turning complex data into practical, intelligent applications.",
@@ -48,49 +48,105 @@ window.PORTFOLIO = {
   },
   "projects": [
     {
-      "title": "Advanced Customer Segmentation",
-      "icon": "fas fa-users-cog",
-      "tag": "Clustering | PCA",
-      "description": "Unsupervised ML pipeline transforming raw consumer data into behavioral clusters with PCA-driven dimensionality reduction.",
+      "title": "FloraVision",
+      "icon": "fas fa-leaf",
+      "tag": "Computer vision | CNN",
+      "description": "An app for screening crop leaves with a phone camera. Six crops, 27 leaf conditions, and one compact neural network per crop, trained from scratch.",
+      "tech": [
+        "TensorFlow",
+        "Keras",
+        "TensorFlow.js",
+        "Next.js",
+        "TypeScript"
+      ],
+      "highlight": "About 20,000 parameters per network, small enough to run live on this page.",
+      "metrics": {
+        "crops": "6",
+        "leaf conditions": "27",
+        "parameters": "20k"
+      },
+      "github": "https://github.com/sathwik205/FloraVision",
+      "color": "green",
+      "id": "floravision",
+      "category": "ml",
+      "artwork": "leaf",
+      "posterTitle": "FLORAVISION",
+      "problem": "Leaf diseases look alike in the early stages, and expert eyes are not always nearby.",
+      "approach": "A compact convolutional network per crop, trained in Colab on PlantVillage images, then exported to JSON and served by a Node.js API that checks every upload.",
+      "credit": "An early version, not yet validated for real diagnosis."
+    },
+    {
+      "title": "Pollution Level Categorization",
+      "icon": "fas fa-smog",
+      "tag": "KNN | Classification",
+      "description": "A K-nearest-neighbours classifier that sorts sensor readings into pollution levels by asking the most similar readings it has already seen.",
       "tech": [
         "Python",
-        "PCA",
-        "K-Means",
-        "Neural Networks"
+        "Pandas",
+        "Scikit-Learn",
+        "KNN"
       ],
-      "highlight": "Improved classification efficiency by 25% using PCA.",
+      "highlight": "Grid search over 32 settings picked k = 7 with Manhattan distance.",
       "metrics": {
-        "accuracy": "92%",
-        "precision": "89%",
-        "recall": "91%"
+        "test accuracy": "96.6%",
+        "cross-validation": "96.3%",
+        "held-out readings": "1,000"
       },
-      "github": "https://github.com/sathwik205/Advanced-Customer-Segmentation",
+      "github": "https://github.com/sathwik205/Pollution-Level-Categorization-using-K-Nearest-Neighbor",
+      "color": "cyan",
+      "id": "air-quality",
+      "category": "ml",
+      "artwork": "city",
+      "posterTitle": "A CLEARER\nTOMORROW.",
+      "problem": "Environmental sensor readings need to be translated into understandable air-quality categories.",
+      "approach": "A preprocessing and feature-scaling pipeline prepares sensor data for a KNN classification model.",
+      "credit": "Team project. Co-author of the accompanying paper."
+    },
+    {
+      "title": "Customer Segmentation",
+      "icon": "fas fa-users-cog",
+      "tag": "Clustering | RFM",
+      "description": "Turns a raw sales log into customer groups a marketing team can act on, using how recently, how often and how much each person buys.",
+      "tech": [
+        "Python",
+        "K-Means",
+        "PCA",
+        "Scikit-Learn",
+        "Streamlit"
+      ],
+      "highlight": "An interactive Streamlit dashboard with 3D clusters and persona charts.",
+      "metrics": {
+        "silhouette score": "0.62",
+        "segments": "4"
+      },
+      "github": "https://github.com/sathwik205/Advanced-Customer-Segmentation-Persona-Generation",
       "color": "purple",
       "id": "customer-segmentation",
       "category": "ml",
       "artwork": "clusters",
       "posterTitle": "CUSTOMER\nSEGMENTATION",
-      "problem": "Raw consumer data can obscure meaningful differences in customer behavior.",
-      "approach": "An unsupervised ML pipeline uses PCA for dimensionality reduction and K-Means to identify behavioral clusters."
+      "problem": "Treating every customer the same hides who is loyal, who is new and who is about to leave.",
+      "approach": "Score each customer on recency, frequency and spend, scale the scores, then let K-Means find the groups.",
+      "credit": "Team project. Co-author of the accompanying paper."
     },
     {
       "title": "Family Health AI Tracker",
       "icon": "fas fa-heartbeat",
       "tag": "Generative AI | Full-Stack",
-      "description": "Intelligent health platform integrating Gemini 1.5 Flash to contextualize raw vitals into real-time, actionable wellness tips within a robust Flask architecture.",
+      "description": "A health log for the whole family. It checks each reading, then asks Gemini 1.5 Flash to put the numbers into plain words and practical wellness tips.",
       "tech": [
         "Flask",
         "Gemini API",
         "Bootstrap 5",
         "JavaScript"
       ],
-      "highlight": "Custom DataValidator ensuring 100% integrity across 7+ physiological tracking categories.",
+      "highlight": "A custom DataValidator checks 7+ kinds of readings before the AI sees them.",
       "metrics": {
         "accuracy": "100%",
         "precision": "100%",
         "recall": "0.5s"
       },
-      "github": "https://github.com/sathwik205/Family-Health-Tracker",
+      "github": "",
       "color": "blue",
       "id": "family-health",
       "category": "ai",
@@ -99,32 +155,6 @@ window.PORTFOLIO = {
       "hideMetrics": true,
       "problem": "Raw health readings need context to become useful wellness information.",
       "approach": "A Flask application validates physiological data and uses the Gemini API to turn vitals into contextual wellness tips."
-    },
-    {
-      "title": "Pollution Level Categorization",
-      "icon": "fas fa-smog",
-      "tag": "KNN | Classification",
-      "description": "KNN predictive model classifying air quality from environmental sensor data with a complete preprocessing and feature-scaling pipeline.",
-      "tech": [
-        "Python",
-        "Pandas",
-        "NumPy",
-        "KNN"
-      ],
-      "highlight": null,
-      "metrics": {
-        "accuracy": "90%",
-        "precision": "87%",
-        "recall": "85%"
-      },
-      "github": "https://github.com/sathwik205/Pollution-Level-Categorization",
-      "color": "cyan",
-      "id": "air-quality",
-      "category": "ml",
-      "artwork": "city",
-      "posterTitle": "A CLEARER\nTOMORROW.",
-      "problem": "Environmental sensor readings need to be translated into understandable air-quality categories.",
-      "approach": "A preprocessing and feature-scaling pipeline prepares sensor data for a KNN classification model."
     }
   ],
   "education": [
@@ -233,10 +263,10 @@ window.PORTFOLIO = {
     },
     {
       "icon": "fas fa-code-branch",
-      "title": "DSA Certification — I Am Neo",
+      "title": "DSA Certification, I Am Neo",
       "date": "2024",
       "desc": "Intensive Data Structures & Algorithms program completion.",
-      "link": "https://drive.google.com/YOUR_DSA_CERT_LINK"
+      "link": null
     }
   ]
 };

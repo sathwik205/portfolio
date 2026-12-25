@@ -1,55 +1,56 @@
-# Sathwik's portfolio — editable edition
+# Sathwik connects the dots
 
-The same charcoal/red and ivory portfolio, with readable source and a complete
-browser-based content editor. No framework, package installation or build step
-is needed to open the site.
+A machine learning portfolio drawn with 16,384 dots, the number of pixels FloraVision's
+network sees (128 × 128). The same dots become a kolam, a portrait, a leaf passing
+through a neural network, 5,000 air readings, 16,384 customers, a pulse, and finally a
+drawing of the visitor's own name.
 
-1. Extract the ZIP completely.
-2. Open this folder in VS Code using **File → Open Folder**.
-3. Open `index.html` in a browser to view the site.
-4. Open `editor.html` to edit content using forms.
-5. Read **EDITING-GUIDE.txt** for full instructions and publishing steps.
+Plain HTML, CSS and JavaScript. No framework, no installation, no build step.
 
-## Where to edit
+## Look at it
 
-| File | Responsibility |
+Open `index.html`. For everything, including the dotted portrait, serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+## Change the words
+
+Open `editor.html`, edit, choose **Download data.js**, replace the file here and commit.
+Vercel publishes whatever is on the production branch. `EDITING-GUIDE.txt` has details.
+
+## Where things are
+
+| File | What it does |
 | --- | --- |
-| `data.js` | Your projects, profile, biography, awards, certificates, education and skills |
-| `index.html` | Page structure, section headings and navigation |
-| `style.css` | Colors, layout, responsive styles and CSS animations |
-| `content.js` | Connects the editable personal copy to the page |
-| `script.js` | Project cards, search, filtering, saved work and dialogs |
-| `motion.js` | Scroll reveals, motion preferences, portrait tilt and pointer effects |
-| `editor.html` / `editor.css` | Portfolio Studio layout |
-| `editor.js` | Project forms, validation, export and local drafts |
-| `editor-content.js` | Profile, achievements, certificates, education and skills forms |
-| `assets/` | All portrait, sculpture, cover and icon files |
+| `data.js` | Every project, date, skill and link |
+| `index.html`, `style.css` | Page structure and design. Colours are at the top of `style.css` |
+| `js/content.js` | Puts `data.js` on the page |
+| `js/kolam.js` | The maths of the looping line |
+| `js/net.js` | Runs the leaf network in the browser |
+| `js/stage.js` | Draws the dots and the coloured grounds with WebGL |
+| `js/scenes.js` | Tells the dots where to go in each section |
+| `js/app.js` | Header, dialog, motion setting |
+| `live-data/` | Data and weights taken from the project repositories |
+| `editor*.{html,css,js}` | The content editor |
+| `tests/run.cjs` | Checks: `node tests/run.cjs` |
 
-## First upgrade from your earlier version
+The page colours are repeated in `PALETTE` in `js/stage.js`. Change both together.
 
-Upload the **contents of this folder** beside the existing GitHub `index.html`.
-Include the three new files: `content.js`, `motion.js`, `editor-content.js`.
-Keep all eight bundled image files inside `assets/`. Do not upload just the ZIP
-or nest another portfolio folder inside your repository.
+## What the live parts really do
 
-After this one-time upgrade, normal content updates only require the exported
-`data.js` and any new images. GitHub source changes are deployed by the connected
-Vercel project. This ZIP has not itself been deployed to your live website.
+- **Leaf**: the corn model from the FloraVision repository, converted to float32. Output
+  matches the Keras reference scores exported with it. The page shows the layers and no
+  verdict, because the published models are not reliable yet.
+- **Air**: K-nearest neighbours on two of the dataset's nine measurements, using the
+  project's settings (k = 7, Manhattan distance, distance-weighted).
+- **Customers**: PCA and K-Means on a random 16,384 of the 40,000 rows.
+- **Pulse**: a tap tempo and a range check. It is a sketch, not the app itself.
 
-## Formatting
+## Good to know
 
-Source files are expanded with indentation and section comments. Included VS Code
-settings turn on word wrapping, two-space indentation and formatting on save.
-`data.js` intentionally uses JSON-compatible quoted keys, without trailing commas,
-so Studio can import it safely without executing uploaded JavaScript. If your
-formatter changes that, use Studio's export to regenerate a compatible data file.
-
-## Validation
-
-JavaScript syntax, asset paths and DOM-level interaction/content editing flows were
-checked. Browser visual QA was unavailable in the build environment; no measured
-FPS or cross-browser rendering result is claimed. Check your local desktop and
-phone before replacing your production files.
-
-With Node installed, run `node tools/check.mjs` for a dependency-free source and
-asset check. No Node installation is needed to view or edit the website itself.
+- Motion follows the visitor's system setting and can be paused in the header or footer.
+- Without WebGL the page falls back to flat colours, the real photo and all the text.
+- The typeface is Anek Latin by Ek Type, under the SIL Open Font License
+  (`assets/fonts/OFL.txt`).
