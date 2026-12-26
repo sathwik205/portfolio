@@ -1,41 +1,39 @@
 EDITING GUIDE
 
 1. THE USUAL WAY
-   Open editor.html. Change what you like. Choose "Download data.js".
-   Replace data.js in this folder with the new file, open index.html to check it,
-   then commit data.js (and any new images) to GitHub. Vercel does the rest.
+   Open editor.html on the site. Change what you like. Choose "Download data.js".
+   Replace data.js in the GitHub repository with the new file and commit it.
+   Vercel publishes it.
 
-   "Save local draft" only saves in your browser. It does not publish anything.
-   If the editor shows old content, choose "Reset draft".
+   "Save draft" only saves in your browser. It does not publish anything.
+   If the editor shows old content, choose "Discard draft".
 
 2. ADDING A PROJECT
-   Title, description, technologies and a GitHub link are enough.
-   Problem, approach, highlight, credit line and metrics are optional.
+   A title and a description are enough. Everything else is optional.
 
-   Drawing:
-     Kolam            drawn from the project's title. Every title gets its own.
-     Leaf network     live demo made for FloraVision
-     Air quality      live demo made for the KNN project
-     Customer groups  live demo made for the segmentation project
-     Pulse            live demo made for the health tracker
-   Each live demo can be used by one project. A cover image replaces the kolam.
+   Scene:
+     Concrete wall   for any project, as often as you like
+     Leaf            made for FloraVision
+     Air             made for the air quality project
+     Customers       made for the segmentation project
+     Heartbeat       made for the health tracker
+   Each special scene is used once. A second project with the same one gets the wall.
 
-   Metrics: one per line, as "label: value". Only include numbers you can explain
-   in an interview.
+   "The problem", "How it works" and "Numbers" appear when a visitor chooses
+   "How it works". Numbers: one per line, as "label: value".
+   Only include numbers you can explain in an interview.
 
    Check that every GitHub link opens in a private browser window. Private or renamed
    repositories show visitors an error page.
 
-3. RESUME, PHOTO, CERTIFICATES
-   Put new files in assets/ and write the path, for example assets/resume.pdf.
-   Photo: use a square picture with a plain white background. The dots leave the
-   white out and draw the person. Update the "medium" portrait path, about 800 px.
+3. RESUME AND CERTIFICATES
+   Links work, and so do files: put resume.pdf in assets/ and write assets/resume.pdf.
    Leave a certificate link empty if there is nothing to show.
 
-4. JOURNEY
-   Education, achievements and certificates share one line, sorted by date.
-   Dates such as "Feb 2024", "Aug '23 – Present" and "2025" all work.
-   Anything without a year, such as "Ongoing", goes last.
+4. PORTRAIT AND THE BIG NAME
+   The portrait and the letters SATHWIK are prepared pictures, so the editor
+   cannot change them. The portrait is assets/scenes/face.webp, with its outline in
+   assets/scenes/face-m.webp. Both must be replaced together.
 
 5. EDITING data.js BY HAND
    Keep double quotes around names and text, and no comma after the last item.

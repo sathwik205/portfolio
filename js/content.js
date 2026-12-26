@@ -1,27 +1,23 @@
 /* CONTENT
- * Turns data.js into the page. Everything is inserted as text, never as markup,
- * so words typed in the editor cannot break the site.
+ * Turns data.js into the page. The same templates run in the browser and in
+ * tools/bake.cjs, which writes the finished text into index.html for search
+ * engines and for visitors without JavaScript.
  */
-(() => {
+(function (root) {
   "use strict";
-  const data = window.PORTFOLIO;
-  const $ = (s, from = document) => from.querySelector(s);
 
-  /** Tiny element builder: h("a.button", { href }, "text", child…) */
-  function h(tag, props, ...children) {
-    const [name, ...classes] = tag.split(".");
-    const node = document.createElement(name);
-    if (classes.length) node.className = classes.join(" ");
-    for (const [k, v] of Object.entries(props || {})) {
-      if (v === undefined || v === null || v === false) continue;
-      if (k in node && typeof v !== "string") node[k] = v;
-      else node.setAttribute(k, v === true ? "" : v);
-    }
-    node.append(...children.flat().filter((c) => c || c === 0));
-    return node;
-  }
-  window.h = h;
-  const link = (url) => {
+  /** Words from data.js are always inserted as text, never as markup. */
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const lines = (value) => esc(value).replace(/\n/g, "<br>");
+  const when = (condition, html) => (condition ? html : "");
+  const p = (text, cls) => when(text, `<p${cls ? ` class="${cls}"` : ""}>${lines(text)}</p>`);
+
+  /** Only web addresses and files in assets/ can become links. */
+  function link(url) {
     if (typeof url !== "string" || !url || url.includes("YOUR_")) return "";
     if (/^assets\/[\w./-]+$/.test(url) && !url.includes("..")) return url;
     try {
@@ -29,283 +25,268 @@
     } catch {
       return "";
     }
-  };
-  const out = (url, text, cls = "a") =>
-    link(url) && h(cls, { href: link(url), target: "_blank", rel: "noopener" }, text);
-  const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-
-  // ---- Simple text fields
-  for (const node of document.querySelectorAll("[data-content]")) {
-    const value = node.dataset.content.split(".").reduce((o, k) => o?.[k], data);
-    if (typeof value === "string") node.textContent = value;
   }
-  const { profile, page } = data;
-  document.querySelectorAll("[data-resume]").forEach((a) => {
-    if (link(profile.resume)) a.href = link(profile.resume);
-    else a.remove();
-  });
-  document.querySelectorAll("[data-link]").forEach((a) => {
-    const url = link(profile.links?.[a.dataset.link]);
-    if (url) a.href = url;
-    else a.remove();
-  });
-  const portrait = $("[data-portrait]");
-  portrait.src = link(profile.portraitMedium) || link(profile.portraitPng) || portrait.src;
-  portrait.alt = `Portrait of ${profile.name}`;
-  $("#place").textContent = profile.location;
+  const anchor = (url, text, cls) =>
+    when(link(url), `<a${cls ? ` class="${cls}"` : ""} href="${esc(link(url))}">${esc(text)}</a>`);
 
-  const now = data.education[0];
-  const fact = (label, value) => value && h("div", null, h("dt", null, label), h("dd", null, value));
-  $("#about-facts").append(
-    ...[
-      fact("Studying", `${now.degree}${now.specialization ? `, ${now.specialization}` : ""}`),
-      fact("At", now.institution),
-      fact("Based in", profile.location),
-      fact("Practice", `${page.dsaCount} data structure and algorithm problems solved`),
-    ].filter(Boolean),
-  );
+  const sentence = (items) =>
+    items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+  const years = (text) => text.replace(/'(\d\d)/g, "20$1").replace(/\s*–\s*/g, " to ").replace("Present", "now");
 
-  // ---- Projects
-  // "artwork" in data.js chooses the live demonstration. Any other project gets a
-  // kolam drawn from its own title, so new work looks finished straight away.
-  const DEMOS = {
-    leaf: {
-      ground: "leaf",
-      steps: [
-        ["A leaf goes in", "128 × 128 pixels, so 16,384 dots. Paint on it, then scroll to see what each layer makes of your marks."],
-        ["First layer", "The network looks for edges and colour. These are 4 of its 24 filters, each seeing the leaf its own way."],
-        ["Second layer", "Smaller pictures, more opinions. 16 of 48 filters."],
-        ["Third layer", "By now it reacts to patterns more than to the leaf. 64 of 96 filters."],
-        ["Fourth layer", "All 128 filters, 8 × 8 dots each. For any one leaf, most of them stay quiet."],
-      ],
-      note: "This is the project’s own corn network, running in your browser. The page shows how it looks at a picture. It does not give a diagnosis, and photos never leave your device.",
-    },
-    city: {
-      ground: "sky",
-      steps: [
-        ["Raw air", "5,000 sensor readings from the project’s dataset, plus a little haze."],
-        ["Give each one a place", "Dirtier air to the right. Closer to industry at the bottom. The levels begin to separate."],
-        ["Ask the neighbours", "Move across the chart. The nearest readings vote, and closer ones count for more."],
-      ],
-      note: "Two of the dataset’s nine measurements, with the settings the project settled on: 7 neighbours, Manhattan distance.",
-    },
-    clusters: {
-      ground: "night",
-      steps: [
-        ["One dot, one customer", "16,384 of the 40,000 rows in the project’s practice dataset, placed by last order, number of orders and spend."],
-        ["Find the best angle", "PCA turns the cloud until its widest spread faces you."],
-        ["Let groups form", "K-Means drops in a few centres and moves them until everyone is close to one."],
-      ],
-      note: "Calculated live in your browser. Choose how many groups to look for.",
-    },
-    pulse: {
-      ground: "kumkum",
-      steps: [
-        ["Find your pulse", "Tap the button in time with it. After four beats the line follows you."],
-      ],
-      note: "A sketch of the project’s first step: check the reading, then explain it. Not medical advice.",
-    },
+  /** "artwork" in data.js chooses the scene. Each special scene is used once;
+   *  every other project gets the concrete wall with light moving over it. */
+  const SCENES = { leaf: "leaf", city: "air", clusters: "stones", pulse: "heart" };
+
+  const actions = (project) => {
+    const deeper = project.problem || project.approach || Object.keys(project.metrics || {}).length;
+    const buttons =
+      when(deeper, `<button class="out" type="button" data-more="${esc(project.id)}" aria-haspopup="dialog">How it works<span class="hush"> (${esc(project.title)})</span></button>`) +
+      when(link(project.live), anchor(project.live, "Open the app", "out")) +
+      when(link(project.github), `<a class="out" href="${esc(link(project.github))}">Code on GitHub<span class="hush"> (${esc(project.title)})</span></a>`);
+    return when(buttons, `<p class="acts">${buttons}</p>`);
   };
-  const used = new Set();
-  const work = $("#work");
-  data.projects.forEach((p, i) => {
-    const kind = DEMOS[p.artwork] && !used.has(p.artwork) ? p.artwork : "sign";
-    used.add(kind);
-    const demo = DEMOS[kind];
-    const metrics = p.hideMetrics ? [] : Object.entries(p.metrics || {});
-    const intro = h(
-      "div.project-intro",
-      null,
-      i === 0 &&
-        h(
-          "p.work-count",
-          null,
-          `${words[data.projects.length] || data.projects.length} project${data.projects.length === 1 ? "" : "s"}. Same dots.`,
-        ),
-      h("h2", null, p.title),
-      h(
-        "div.project-facts",
-        null,
-        h("p.lead", null, p.description),
-        p.credit && h("p.credit", null, p.credit),
-        h(
-          "div.detail",
-          null,
-          p.problem && h("div", null, h("h3", null, "Problem"), h("p", null, p.problem)),
-          p.approach && h("div", null, h("h3", null, "Approach"), h("p", null, p.approach)),
-          p.highlight && h("div", null, h("h3", null, "Worth knowing"), h("p", null, p.highlight)),
-        ),
-      ),
-      h(
-        "div.project-side",
-        null,
-        metrics.length &&
-          h(
-            "dl.metrics",
-            null,
-            metrics.map(([k, v]) => h("div", null, h("dd", null, v), h("dt", null, k))),
-          ),
-        h("p.tech", null, p.tech.join(", ")),
-        h(
-          "p.actions",
-          null,
-          out(p.github, "Read the code", "a.button"),
-          out(p.live, "Open it live", "a.button.quiet"),
-        ),
-      ),
-    );
-    const image = link(p.image);
-    const pin = h(
-      `div.demo-pin.demo-${kind}`,
-      null,
-      h(
-        "div.demo-stage",
-        { "data-stage": true },
-        kind === "sign" && image && h("img", { src: image, alt: "", loading: "lazy" }),
-      ),
-      demo &&
-        h(
-          "div.demo-panel",
-          null,
-          h(
-            "ol.steps",
-            null,
-            demo.steps.map(([title, text], k) =>
-              h("li", { class: k ? "" : "on" }, h("h3", null, title), h("p", null, text)),
-            ),
-          ),
-          h("div.demo-controls", { id: `controls-${kind}` }),
-          h("p.note", null, demo.note),
-        ),
-    );
-    const section = h(
-      "section.project",
-      {
-        id: p.id,
-        "data-scene": kind,
-        "data-ground": demo ? demo.ground : ["neel", "leaf", "kumkum"][i % 3],
-        "data-title": p.title,
-      },
-      intro,
-      h("div.demo", { style: `--steps:${demo ? demo.steps.length : 1}` }, pin),
-    );
-    if (kind === "sign" && image) section.dataset.image = "";
-    work.append(section);
-  });
+  const outcome = (project) => p([project.highlight, project.credit].filter(Boolean).join(" "));
 
-  // ---- Toolkit
-  const groups = data.skillGroups.filter((g) => data.skills[g.key]?.length);
-  $("#skills").append(
-    ...groups.map((g, k) =>
-      h(
-        "ul.skill-row",
-        { "data-group": String(k), "aria-label": g.title },
-        data.skills[g.key].map((s) => h("li.skill", null, h("span", null, s))),
-      ),
-    ),
-  );
-  $("#group-picker").append(
-    ...[{ title: "Everything" }, ...groups].map((g, k) =>
-      h("button", { type: "button", "data-group": String(k - 1), "aria-pressed": String(k === 0) }, g.title),
-    ),
-  );
-  window.SKILL_TEXT = [
-    page.services?.length ? `What I can help with: ${page.services.map((s, i) => (i ? s[0].toLowerCase() + s.slice(1) : s[0].toLowerCase() + s.slice(1))).join(", ")}.`.replace("flask", "Flask") : "",
-    ...groups.map((g) => g.description),
-  ];
-
-  // ---- Journey: education, awards and certificates on one line, oldest first
-  const when = (text) => {
-    const year = /(\d{4})|'(\d\d)/.exec(text);
-    if (!year) return 9999;
-    const month = "jan feb mar apr may jun jul aug sep oct nov dec"
-      .split(" ")
-      .indexOf(text.slice(0, 3).toLowerCase());
-    return Number(year[1] || "20" + year[2]) + (month < 0 ? 0.5 : month / 12);
+  const templates = {
+    leaf: (x) => `
+      <div class="title-low" data-beat="-.35,.27">
+        <h2 class="giant">${esc(x.title)}</h2>
+        ${p(x.description, "line")}
+      </div>
+      <div class="note note-right" data-beat=".66,1.16">
+        ${p(x.headline, "big")}
+        ${p(x.highlight)}
+      </div>
+      <div class="note note-left" data-beat="1.44,1.80">
+        ${p(x.caption, "big")}
+        ${p([x.tech.length ? `Built with ${sentence(x.tech)}.` : "", x.credit].filter(Boolean).join(" "))}
+        ${actions(x)}
+      </div>`,
+    air: (x) => `
+      <div class="air-level" data-beat="-.06,.83" aria-hidden="true">
+        <div class="levels" id="levels">
+          <span data-l="0">Hazardous</span><span data-l="1">Poor</span><span data-l="2">Moderate</span><span data-l="3">Good</span>
+        </div>
+      </div>
+      <div class="air-text" data-beat="-.06,.83">
+        <h2>${esc(x.title)}</h2>
+        ${p(x.description)}
+        ${outcome(x)}
+        ${actions(x)}
+      </div>`,
+    stones: (x) => `
+      ${when(x.headline, `<div class="stones-a" data-beat="-.35,.40">${p(x.headline, "big")}</div>`)}
+      <div class="stones-b" data-beat=".56,.94">
+        <h2>${esc(x.title)}</h2>
+        ${p(x.description)}
+        ${outcome(x)}
+        ${actions(x)}
+      </div>`,
+    heart: (x) => `
+      <div class="health-text" data-beat="-.12,.64">
+        <h2>${esc(x.title)}</h2>
+        ${p(x.description)}
+        ${outcome(x)}
+        ${actions(x)}
+      </div>`,
+    wall: (x) => `
+      <div class="wall-text" data-beat="-.2,.64">
+        <h2>${esc(x.title)}</h2>
+        ${p(x.description)}
+        ${outcome(x)}
+        ${actions(x)}
+      </div>`,
   };
-  const milestones = [
-    ...data.education.map((e) => ({
-      date: e.duration,
+  const LENGTH = { leaf: 2.7, air: 1.8, stones: 1.9, heart: 1.6, wall: 1.6 };
+
+  function scenes(projects) {
+    const used = new Set();
+    return projects.map((project) => {
+      const wanted = SCENES[project.artwork];
+      const scene = wanted && !used.has(wanted) ? wanted : "wall";
+      used.add(scene);
+      return { project, scene };
+    });
+  }
+
+  function projectSection({ project, scene }) {
+    return `
+  <section class="scene" id="${esc(project.id)}" data-scene="${scene}" style="--len:${LENGTH[scene]}">
+    <div class="pin">${templates[scene](project)}
+    </div>
+  </section>`;
+  }
+
+  function row(entry) {
+    const title = link(entry.link) ? anchor(entry.link, entry.title) : esc(entry.title);
+    return `<li><b>${title}</b><span>${esc(entry.text)}</span><i>${esc(entry.date)}</i></li>`;
+  }
+
+  function record(data) {
+    const groups = data.skillGroups.filter((g) => data.skills[g.key]?.length);
+    const education = data.education.map((e) => ({
       title: e.institution,
-      text: `${e.degree}${e.specialization ? `, ${e.specialization}` : ""}`,
-    })),
-    ...data.achievements.map((a) => ({ date: a.date, title: a.title, text: a.desc, link: a.link, label: "See it" })),
-    ...data.certifications.map((c) => ({ date: c.date, title: c.title, text: c.desc, link: c.link, label: "Certificate" })),
-  ].sort((a, b) => when(a.date) - when(b.date));
-  $("#milestones").append(
-    ...milestones.map((m) =>
-      h(
-        "li",
-        null,
-        h("i.stop", { "aria-hidden": "true" }),
-        h("p.date", null, m.date.replace(/'(\d\d)/g, "20$1")),
-        h("div", null, h("h3", null, m.title), h("p", null, m.text), out(m.link, m.label)),
-      ),
-    ),
-  );
+      text: [e.degree, e.specialization].filter(Boolean).join(", "),
+      date: years(e.duration),
+    }));
+    const results = [...data.certifications, ...data.achievements].map((c) => ({
+      title: c.title, text: c.desc, date: years(c.date), link: c.link,
+    }));
+    return `
+  <section class="record" id="record" data-scene="white">
+    <h2>What I work with</h2>
+    <dl class="kit">
+      ${groups.map((g) => `<div><dt>${esc(g.title)}</dt><dd>${esc(data.skills[g.key].join(", "))}</dd></div>`).join("\n      ")}
+    </dl>
+    <div class="ledger">
+      <div>
+        <h3>Education</h3>
+        <ul>
+          ${education.map(row).join("\n          ")}
+        </ul>
+      </div>
+      <div>
+        <h3>Certificates and results</h3>
+        <ul>
+          ${results.map(row).join("\n          ")}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+  }
 
-  // ---- Contact
-  const mail = `mailto:${profile.email}`;
-  $("#ways").append(
-    h("li", null, h("a", { href: mail }, profile.email)),
-    ...[
-      profile.phone && h("li", null, h("a", { href: `tel:${profile.phone.replace(/[^+\d]/g, "")}` }, profile.phone)),
-      ...Object.entries({ github: "GitHub", linkedin: "LinkedIn" }).map(
-        ([k, name]) => link(profile.links?.[k]) && h("li", null, out(profile.links[k], name)),
-      ),
-    ].filter(Boolean),
-  );
+  function contact({ profile, page }) {
+    const [user, host] = profile.email.split("@");
+    const ways = [
+      anchor(profile.resume, "Résumé"),
+      anchor(profile.links?.github, "GitHub"),
+      anchor(profile.links?.linkedin, "LinkedIn"),
+      when(profile.phone, `<a href="tel:${esc(profile.phone.replace(/[^+\d]/g, ""))}">${esc(profile.phone)}</a>`),
+    ].filter(Boolean);
+    return `
+  <section class="close" id="contact" data-scene="white" data-figure>
+    <div class="close-in">
+      <h2>${lines(page.closing)}</h2>
+      <a class="mail" href="mailto:${esc(profile.email)}">${esc(user)}<wbr>@${esc(host)}</a>
+      <ul class="links">
+        ${ways.map((w) => `<li>${w}</li>`).join("\n        ")}
+      </ul>
+    </div>
+  </section>`;
+  }
 
-  // ---- Just the facts: the whole page as plain text for someone in a hurry
-  $("#facts-body").append(
-    ...[
-      h("h2", { id: "facts-title" }, profile.name),
-      h("p.lead", null, page.introBiography),
-      h(
-        "p.actions",
-        null,
-        out(profile.resume, "Résumé", "a.button"),
-        h("a.button.quiet", { href: mail }, "Email"),
-        out(profile.links?.github, "GitHub", "a.button.quiet"),
-        out(profile.links?.linkedin, "LinkedIn", "a.button.quiet"),
-      ),
-      h("h3", null, "Projects"),
-      h(
-        "ul",
-        null,
-        data.projects.map((p) =>
-          h(
-            "li",
-            null,
-            h("strong", null, out(p.github, p.title) || p.title),
-            h("p", null, p.description),
-            h("p.small", null, p.tech.join(", ")),
-            !p.hideMetrics &&
-              p.metrics &&
-              h("p.small", null, Object.entries(p.metrics).map(([k, v]) => `${v} ${k}`).join(", ")),
-          ),
-        ),
-      ),
-      h("h3", null, "Skills"),
-      h("p", null, groups.map((g) => data.skills[g.key].join(", ")).join(", ")),
-      h("h3", null, "Education and recognition"),
-      h(
-        "ul",
-        null,
-        [...milestones].reverse().map((m) => h("li", null, h("strong", null, m.title), h("p", null, `${m.text}`), h("p.small", null, m.date.replace(/'(\d\d)/g, "20$1")))),
-      ),
-    ].filter(Boolean),
-  );
+  /** Everything inside <main>. */
+  function main(data) {
+    const { profile, page } = data;
+    const all = scenes(data.projects);
+    return `
+  <section class="scene" id="opening" data-scene="opening" style="--len:1.6">
+    <div class="pin">
+      <div class="lead" data-beat="-1,.36">
+        <h1>${esc(profile.name)}</h1>
+        ${p(page.intro)}
+      </div>
+    </div>
+  </section>
 
-  // Structured data for search engines
-  const ld = h("script", { type: "application/ld+json" });
-  ld.textContent = JSON.stringify({
+  <section class="scene" id="about" data-scene="face" style="--len:1.6">
+    <div class="pin">
+      <div class="words" data-beat="-.35,.66">
+        <h2 class="speech" id="speech">${esc(page.statement)}</h2>
+        <div class="facts">
+          ${(page.about || []).map((text) => p(text)).join("\n          ")}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="work" tabindex="-1"></div>${all.map(projectSection).join("\n")}
+${record(data)}
+${contact(data)}
+`;
+  }
+
+  /** The panel with the full story of one project. */
+  function story(project) {
+    const metrics = Object.entries(project.hideMetrics ? {} : project.metrics || {});
+    const part = (title, text) => when(text, `<div><h3>${title}</h3>${p(text)}</div>`);
+    return `
+      <h2 id="story-title">${esc(project.title)}</h2>
+      ${when(metrics.length, `<dl class="figures">${metrics.map(([k, v]) => `<div><dd>${esc(v)}</dd><dt>${esc(k)}</dt></div>`).join("")}</dl>`)}
+      <div class="story-text">
+        ${part("The problem", project.problem)}
+        ${part("How it works", project.approach)}
+        ${part("Built with", project.tech.join(", "))}
+        ${part("Good to know", project.credit)}
+      </div>
+      <p class="acts">${anchor(project.live, "Open the app", "out")}${anchor(project.github, "Code on GitHub", "out")}</p>`;
+  }
+
+  /** Facts for search engines. */
+  const person = ({ profile, page }, url) => ({
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
-    url: location.origin + location.pathname,
-    jobTitle: page.roleTitle || page.coreFocus,
+    url,
+    jobTitle: page.roleTitle,
     sameAs: Object.values(profile.links || {}),
   });
-  document.head.append(ld);
-})();
+
+  const api = { main, story, person, scenes, link };
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+    return;
+  }
+
+  // ---- In the browser
+  const data = root.PORTFOLIO;
+  const doc = root.document;
+  if (!data) return;
+  const target = doc.querySelector("main");
+  target.innerHTML = main(data);
+  doc.querySelectorAll("[data-resume]").forEach((a) => {
+    if (link(data.profile.resume)) a.href = link(data.profile.resume);
+    else a.remove();
+  });
+  const ld = doc.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify(person(data, location.origin + location.pathname));
+  doc.head.append(ld);
+
+  // ---- The project panel
+  const panel = doc.querySelector("#story");
+  const body = panel.querySelector(".story-in");
+  let opener = null;
+  target.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-more]");
+    const project = button && data.projects.find((x) => x.id === button.dataset.more);
+    if (!project) return;
+    opener = button;
+    body.innerHTML = story(project);
+    body.scrollTop = 0;
+    panel.classList.remove("leaving");
+    panel.showModal();
+    root.lenis?.stop();
+  });
+  const close = () => {
+    if (!panel.open || panel.classList.contains("leaving")) return;
+    const done = () => {
+      clearTimeout(timer);
+      panel.classList.remove("leaving");
+      panel.close();
+    };
+    panel.classList.add("leaving");
+    const timer = setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520);
+  };
+  panel.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+  panel.addEventListener("click", (event) => {
+    if (event.target === panel || event.target.closest("[data-close]")) close();
+  });
+  panel.addEventListener("close", () => {
+    root.lenis?.start();
+    opener?.focus({ preventScroll: true });
+  });
+})(typeof window === "undefined" ? globalThis : window);

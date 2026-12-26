@@ -1,15 +1,9 @@
-// EDIT YOUR CONTENT HERE — or open editor.html for forms.
-// Projects, achievements, profile and page copy all live in this file.
-// Keep project IDs stable. Publish this file together with any new images.
+// EDIT YOUR CONTENT HERE, or open editor.html for forms.
+// Every word, date and link on the site comes from this file.
 window.PORTFOLIO = {
   "profile": {
     "name": "Sathwik Sai Veerapuneni",
-    "typedRoles": [
-      "AI/ML Engineer",
-      "Machine Learning Enthusiast",
-      "Problem Solver"
-    ],
-    "tagline": "Engineering intelligent systems beyond boundaries.",
+    "shortName": "Sathwik",
     "email": "veerapunenisathwik@gmail.com",
     "phone": "+91-6302894017",
     "location": "Punjab, India",
@@ -17,41 +11,30 @@ window.PORTFOLIO = {
     "links": {
       "github": "https://github.com/sathwik205",
       "linkedin": "https://linkedin.com/in/veerapunenisathwikchowdary"
-    },
-    "shortName": "Sathwik",
-    "surname": "Veerapuneni",
-    "initials": "SV",
-    "portraitWebp": "assets/sathwik.webp",
-    "portraitPng": "assets/sathwik.png",
-    "portraitSmall": "assets/sathwik-160.webp",
-    "portraitMedium": "assets/sathwik-800.webp"
+    }
   },
   "page": {
-    "heroStatus": "AI/ML engineer in training",
-    "headlineStart": "Sathwik",
-    "headlineMain": "connects",
-    "headlineAccent": "the dots.",
-    "heroDescription": "I’m a computer science student at Lovely Professional University, specializing in machine learning. I take scattered data and find the line that runs through it.",
-    "identityTagline": "Problem solver. Builder. Perpetual learner.",
-    "biography": "Aspiring AI/ML Engineer with a strong foundation in Machine Learning, Data Structures, and Object-Oriented Programming. Passionate about building intelligent systems and solving real-world problems through data-driven approaches.",
-    "introBiography": "I’m Sathwik, a Computer Science & Engineering student specializing in ML/AI at Lovely Professional University. I enjoy turning complex data into practical, intelligent applications.",
-    "dsaCount": "100+",
-    "coreFocus": "AI / ML",
     "roleTitle": "Aspiring AI/ML engineer",
-    "quote": "Engineering intelligent systems\nbeyond boundaries.",
-    "services": [
-      "Machine learning solutions",
-      "Data analysis & preprocessing",
-      "Model optimization",
-      "Flask backend development"
-    ]
+    "intro": "I train small neural networks and build the apps around them.",
+    "statement": "I look for the signal in noisy data: leaf photos, sensor readings, sales logs, health numbers. Then I build something people can use with it.",
+    "about": [
+      "Computer science student in AI and machine learning at Lovely Professional University. Based in Punjab, India.",
+      "Top 10 in a national-level hackathon. Two Oracle certifications. More than 100 data structures and algorithms problems solved."
+    ],
+    "closing": "Aspiring AI and ML engineer.\nWrite to me."
   },
   "projects": [
     {
+      "id": "floravision",
+      "artwork": "leaf",
       "title": "FloraVision",
-      "icon": "fas fa-leaf",
-      "tag": "Computer vision | CNN",
-      "description": "An app for screening crop leaves with a phone camera. Six crops, 27 leaf conditions, and one compact neural network per crop, trained from scratch.",
+      "description": "Screens crop leaves for disease with a phone camera.",
+      "headline": "Six crops.\n27 leaf conditions.",
+      "highlight": "One compact convolutional network for each crop, trained from scratch, about 20,000 parameters each.",
+      "caption": "Built to spot marks like this one.",
+      "problem": "Leaf diseases look alike in the early stages, and expert eyes are not always nearby.",
+      "approach": "Each network is trained in Colab on PlantVillage images, exported to JSON and served by a Node.js backend. A Next.js site handles the camera, checks every upload, and returns an error rather than a guess when a model is missing or invalid.",
+      "credit": "This is an early version and has not been validated for real diagnosis.",
       "tech": [
         "TensorFlow",
         "Keras",
@@ -59,54 +42,50 @@ window.PORTFOLIO = {
         "Next.js",
         "TypeScript"
       ],
-      "highlight": "About 20,000 parameters per network, small enough to run live on this page.",
+      "github": "https://github.com/sathwik205/FloraVision",
+      "live": "",
       "metrics": {
         "crops": "6",
         "leaf conditions": "27",
-        "parameters": "20k"
-      },
-      "github": "https://github.com/sathwik205/FloraVision",
-      "color": "green",
-      "id": "floravision",
-      "category": "ml",
-      "artwork": "leaf",
-      "posterTitle": "FLORAVISION",
-      "problem": "Leaf diseases look alike in the early stages, and expert eyes are not always nearby.",
-      "approach": "A compact convolutional network per crop, trained in Colab on PlantVillage images, then exported to JSON and served by a Node.js API that checks every upload.",
-      "credit": "An early version, not yet validated for real diagnosis."
+        "parameters per network": "20k"
+      }
     },
     {
+      "id": "air-quality",
+      "artwork": "city",
       "title": "Pollution Level Categorization",
-      "icon": "fas fa-smog",
-      "tag": "KNN | Classification",
-      "description": "A K-nearest-neighbours classifier that sorts sensor readings into pollution levels by asking the most similar readings it has already seen.",
+      "description": "Sorts sensor readings into four air quality levels, from hazardous to good, by comparing each one with the seven most similar readings it has seen.",
+      "headline": "",
+      "highlight": "96.6% test accuracy on 1,000 held-out readings.",
+      "caption": "",
+      "problem": "A list of sensor values says little to most people. A clear level does.",
+      "approach": "Readings are cleaned and scaled so that no single sensor dominates the distance. A grid search over 32 settings chose K-nearest neighbours with k = 7 and Manhattan distance, with closer neighbours counting for more.",
+      "credit": "Team project. Co-author of the accompanying paper.",
       "tech": [
         "Python",
         "Pandas",
         "Scikit-Learn",
         "KNN"
       ],
-      "highlight": "Grid search over 32 settings picked k = 7 with Manhattan distance.",
+      "github": "https://github.com/sathwik205/Pollution-Level-Categorization-using-K-Nearest-Neighbor",
+      "live": "",
       "metrics": {
         "test accuracy": "96.6%",
         "cross-validation": "96.3%",
         "held-out readings": "1,000"
-      },
-      "github": "https://github.com/sathwik205/Pollution-Level-Categorization-using-K-Nearest-Neighbor",
-      "color": "cyan",
-      "id": "air-quality",
-      "category": "ml",
-      "artwork": "city",
-      "posterTitle": "A CLEARER\nTOMORROW.",
-      "problem": "Environmental sensor readings need to be translated into understandable air-quality categories.",
-      "approach": "A preprocessing and feature-scaling pipeline prepares sensor data for a KNN classification model.",
-      "credit": "Team project. Co-author of the accompanying paper."
+      }
     },
     {
+      "id": "customer-segmentation",
+      "artwork": "clusters",
       "title": "Customer Segmentation",
-      "icon": "fas fa-users-cog",
-      "tag": "Clustering | RFM",
-      "description": "Turns a raw sales log into customer groups a marketing team can act on, using how recently, how often and how much each person buys.",
+      "description": "Turns a raw sales log into four groups of customers by how recently, how often and how much they buy.",
+      "headline": "Each stone is one customer.\nIts height is what they spent.",
+      "highlight": "K-Means, with a silhouette score of 0.62.",
+      "caption": "",
+      "problem": "Treating every customer the same hides who is loyal, who is new and who is about to leave.",
+      "approach": "Every customer gets a score for recency, frequency and spend. The scores are scaled, K-Means finds the groups, and PCA makes them visible. A Streamlit dashboard shows the clusters in 3D with a persona for each group.",
+      "credit": "Team project. Co-author of the accompanying paper.",
       "tech": [
         "Python",
         "K-Means",
@@ -114,68 +93,51 @@ window.PORTFOLIO = {
         "Scikit-Learn",
         "Streamlit"
       ],
-      "highlight": "An interactive Streamlit dashboard with 3D clusters and persona charts.",
+      "github": "https://github.com/sathwik205/Advanced-Customer-Segmentation-Persona-Generation",
+      "live": "",
       "metrics": {
         "silhouette score": "0.62",
         "segments": "4"
-      },
-      "github": "https://github.com/sathwik205/Advanced-Customer-Segmentation-Persona-Generation",
-      "color": "purple",
-      "id": "customer-segmentation",
-      "category": "ml",
-      "artwork": "clusters",
-      "posterTitle": "CUSTOMER\nSEGMENTATION",
-      "problem": "Treating every customer the same hides who is loyal, who is new and who is about to leave.",
-      "approach": "Score each customer on recency, frequency and spend, scale the scores, then let K-Means find the groups.",
-      "credit": "Team project. Co-author of the accompanying paper."
+      }
     },
     {
+      "id": "family-health",
+      "artwork": "pulse",
       "title": "Family Health AI Tracker",
-      "icon": "fas fa-heartbeat",
-      "tag": "Generative AI | Full-Stack",
-      "description": "A health log for the whole family. It checks each reading, then asks Gemini 1.5 Flash to put the numbers into plain words and practical wellness tips.",
+      "description": "A health log for the whole family. It checks each reading, then uses Gemini to put the numbers in plain words.",
+      "headline": "",
+      "highlight": "",
+      "caption": "",
+      "problem": "Raw health readings need context before they are useful to a family.",
+      "approach": "A Flask application validates more than seven kinds of readings before anything reaches the AI. Gemini 1.5 Flash then turns the checked numbers into a plain explanation and practical wellness tips.",
+      "credit": "",
       "tech": [
         "Flask",
         "Gemini API",
         "Bootstrap 5",
         "JavaScript"
       ],
-      "highlight": "A custom DataValidator checks 7+ kinds of readings before the AI sees them.",
-      "metrics": {
-        "accuracy": "100%",
-        "precision": "100%",
-        "recall": "0.5s"
-      },
       "github": "",
-      "color": "blue",
-      "id": "family-health",
-      "category": "ai",
-      "artwork": "pulse",
-      "posterTitle": "HEALTH,\nREIMAGINED.",
-      "hideMetrics": true,
-      "problem": "Raw health readings need context to become useful wellness information.",
-      "approach": "A Flask application validates physiological data and uses the Gemini API to turn vitals into contextual wellness tips."
+      "live": "",
+      "metrics": {}
     }
   ],
-  "education": [
+  "skillGroups": [
     {
-      "institution": "Lovely Professional University",
-      "degree": "B.Tech — Computer Science & Engineering",
-      "specialization": "ML/AI",
-      "duration": "Aug '23 – Present",
-      "color": "#ff8c00"
+      "key": "languages",
+      "title": "Languages"
     },
     {
-      "institution": "Narayana Junior College",
-      "degree": "Intermediate",
-      "duration": "Aug '21 – Mar '23",
-      "color": "#00f2ff"
+      "key": "aiml",
+      "title": "Machine learning"
     },
     {
-      "institution": "Narayana High School",
-      "degree": "Matriculation",
-      "duration": "Apr '20 – Jun '21",
-      "color": "#bc13fe"
+      "key": "core",
+      "title": "Foundations"
+    },
+    {
+      "key": "tools",
+      "title": "Tools"
     }
   ],
   "skills": {
@@ -191,82 +153,69 @@ window.PORTFOLIO = {
       "Flask"
     ],
     "core": [
-      "DSA",
-      "OOP",
-      "Model Optimization"
+      "Data structures and algorithms",
+      "object-oriented programming",
+      "model optimization"
     ],
     "tools": [
       "MySQL",
       "JDBC",
-      "Jupyter Notebook",
+      "Jupyter",
       "GitHub"
     ]
   },
-  "skillGroups": [
+  "education": [
     {
-      "key": "languages",
-      "title": "Languages",
-      "symbol": "{ }",
-      "description": "Python, Java, C++ and Kotlin form the foundation for turning an idea into working software."
+      "institution": "Lovely Professional University",
+      "degree": "B.Tech in Computer Science and Engineering",
+      "specialization": "AI and ML",
+      "duration": "2023 – Present"
     },
     {
-      "key": "aiml",
-      "title": "AI & machine learning",
-      "symbol": "◉",
-      "description": "From preprocessing with Scikit-Learn to building models with TensorFlow and serving them with Flask."
+      "institution": "Narayana Junior College",
+      "degree": "Intermediate",
+      "specialization": "",
+      "duration": "2021 – 2023"
     },
     {
-      "key": "core",
-      "title": "Core foundations",
-      "symbol": "⌘",
-      "description": "Data structures, object-oriented programming and model optimization support reliable problem solving."
-    },
-    {
-      "key": "tools",
-      "title": "Developer tools",
-      "symbol": "▤",
-      "description": "MySQL and JDBC for data, Jupyter for experiments, and GitHub for sharing the work."
-    }
-  ],
-  "achievements": [
-    {
-      "icon": "fas fa-trophy",
-      "title": "Top 10 Rank in Hackathon",
-      "date": "Feb 2024",
-      "desc": "Secured top 10 position in a competitive national-level hackathon.",
-      "link": null,
-      "badge": "10"
-    },
-    {
-      "icon": "fas fa-terminal",
-      "title": "100+ DSA Problems Solved",
-      "date": "Ongoing",
-      "desc": "Consistently solving algorithmic challenges on LeetCode.",
-      "link": "https://leetcode.com/sathwik205",
-      "badge": "100+"
+      "institution": "Narayana High School",
+      "degree": "Matriculation",
+      "specialization": "",
+      "duration": "2020 – 2021"
     }
   ],
   "certifications": [
     {
-      "icon": "fas fa-cloud",
-      "title": "Oracle Cloud Infrastructure 2025",
+      "title": "Oracle Cloud Infrastructure",
+      "desc": "AI Foundations Associate",
       "date": "2025",
-      "desc": "Oracle Cloud Infrastructure 2025 AI Foundations Associate.",
       "link": "https://drive.google.com/file/d/18sEQT0DoaFQNZ9ylgClwzwNsSukv8iu8/view?usp=drive_link"
     },
     {
-      "icon": "fas fa-database",
-      "title": "Oracle Data Platform 2025",
+      "title": "Oracle Data Platform",
+      "desc": "Foundations Associate",
       "date": "2025",
-      "desc": "Oracle Data Platform 2025 Foundations Associate.",
       "link": "https://drive.google.com/file/d/1ECwTWmlI5jfn7bw_E4WL8xdCAkoI4Pk-/view?usp=drive_link"
     },
     {
-      "icon": "fas fa-code-branch",
       "title": "DSA Certification, I Am Neo",
+      "desc": "Data structures and algorithms program",
       "date": "2024",
-      "desc": "Intensive Data Structures & Algorithms program completion.",
-      "link": null
+      "link": ""
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Top 10, national-level hackathon",
+      "desc": "Competitive event",
+      "date": "Feb 2024",
+      "link": ""
+    },
+    {
+      "title": "100+ problems solved",
+      "desc": "Data structures and algorithms on LeetCode",
+      "date": "Ongoing",
+      "link": "https://leetcode.com/sathwik205"
     }
   ]
 };

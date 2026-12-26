@@ -2,85 +2,65 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const Kolam = require("../js/kolam.js");
-const LeafNet = require("../js/net.js");
+const { execFileSync } = require("node:child_process");
 const here = (p) => path.join(__dirname, "..", p);
-const load = (file, name) => {
+const text = (p) => fs.readFileSync(here(p), "utf8");
+const { main, story, scenes, link } = require("../js/content.js");
+
+const load = () => {
   const window = {};
-  new Function("window", fs.readFileSync(here(file), "utf8"))(window);
-  return window[name];
+  new Function("window", text("data.js"))(window);
+  return window.PORTFOLIO;
 };
-const grid = (w, h, skip = () => false) => {
-  const cells = [];
-  for (let j = 0; j < h; j++)
-    for (let i = 0; i < w; i++)
-      if (!skip(i, j)) cells.push({ i, j, x: i * 10, y: j * 10, hx: 5, hy: 5 });
-  return new Kolam(cells);
-};
-const set = (k, state) => {
-  k.gates.forEach((g) => (g.state = state));
-  return k.trace();
-};
-const greatest = (a, b) => (b ? greatest(b, a % b) : a);
+const data = load();
+const project = (more) => ({ id: "x", title: "X", description: "d", tech: [], artwork: "wall", ...more });
 
 const tests = {
-  "closed gates give every dot its own loop"() {
-    assert.equal(set(grid(6, 5), Kolam.WALL), 30);
+  "data.js can be read by the editor"() {
+    const raw = text("data.js");
+    assert.deepEqual(JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)), data);
   },
-  "all-crossing w x h grid has gcd(w, h) loops, as in the maths of mirror curves"() {
-    for (const [w, h] of [[3, 4], [4, 6], [5, 5], [6, 9], [7, 1]])
-      assert.equal(set(grid(w, h), Kolam.CROSS), greatest(w, h), `${w}x${h}`);
+  "every project has an id of its own, a title, a description and what it was built with"() {
+    assert.equal(new Set(data.projects.map((p) => p.id)).size, data.projects.length);
+    for (const p of data.projects) assert.ok(/^[a-z][\w-]*$/i.test(p.id) && p.title && p.description && p.tech.length, p.title);
   },
-  "solve always reaches one line on a connected grid with a hole in it"() {
-    for (let seed = 0; seed < 25; seed++) {
-      const k = grid(12, 8, (i, j) => i > 2 && i < 8 && j > 2 && j < 6);
-      const states = k.solve(k.pattern(seed, 5.5, 3.5));
-      k.gates.forEach((g, i) => (g.state = states[i]));
-      assert.equal(k.trace(), 1, `seed ${seed}`);
+  "every link in data.js is a complete web address or a file in assets"() {
+    const all = [
+      data.profile.resume, ...Object.values(data.profile.links),
+      ...data.projects.flatMap((p) => [p.github, p.live]),
+      ...[...data.certifications, ...data.achievements].map((c) => c.link),
+    ].filter(Boolean);
+    for (const url of all) assert.ok(link(url), url);
+  },
+  "every project, skill, certificate and result reaches the page"() {
+    const html = main(data);
+    for (const p of data.projects) assert.ok(html.includes(`id="${p.id}"`), p.id);
+    for (const s of Object.values(data.skills).flat()) assert.ok(html.includes(s), s);
+    for (const c of [...data.certifications, ...data.achievements]) assert.ok(html.includes(c.title), c.title);
+  },
+  "each special scene is used once, and any other project gets the wall"() {
+    const used = scenes([project({ artwork: "leaf" }), project({ artwork: "leaf" }), project({ artwork: "kolam" }), project({ artwork: "pulse" })]);
+    assert.deepEqual(used.map((x) => x.scene), ["leaf", "wall", "wall", "heart"]);
+  },
+  "words are inserted as text, and unsafe links are dropped"() {
+    const bad = project({ title: "<img src=x onerror=alert(1)>", description: "<b>hi</b>", github: "javascript:alert(1)", live: "assets/../../secret" });
+    const html = main({ ...data, projects: [bad] }) + story(bad);
+    assert.ok(!/<img|<b>hi|javascript:|secret/.test(html));
+  },
+  "a project with nothing optional still renders cleanly"() {
+    for (const artwork of ["leaf", "city", "clusters", "pulse", "wall"]) {
+      const html = main({ ...data, projects: [project({ artwork })] }) + story(project({ artwork }));
+      assert.ok(!/undefined|null|NaN|Built with \./.test(html), artwork);
     }
   },
-  "the same name always gives the same kolam, in one line"() {
-    for (const name of ["Ada", "Sathwik", "ß", "a much longer visitor name", "李"]) {
-      const a = Kolam.fromText(name, 100);
-      assert.deepEqual(a.target, Kolam.fromText(name, 100).target);
-      a.gates.forEach((g, i) => (g.state = a.target[i]));
-      assert.equal(a.trace(), 1, name);
-    }
+  "index.html matches data.js (if not: node tools/bake.cjs)"() {
+    execFileSync(process.execPath, [here("tools/bake.cjs"), "--check"]);
   },
-  "arcs meet end to end, so the drawn line has no gaps"() {
-    const k = Kolam.fromText("gap check", 100);
-    k.gates.forEach((g, i) => (g.state = k.target[i]));
-    k.shape(1);
-    const ends = (a) => [k.point(a, 0), k.point(a, 1)];
-    for (const g of k.gates)
-      for (const [p, q] of k.links(g)) {
-        const gap = Math.min(
-          ...ends(p).flatMap((e) => ends(q).map((f) => Math.hypot(e[0] - f[0], e[1] - f[1]))),
-        );
-        assert.ok(gap < 1e-3, `gap of ${gap}`);
-      }
-  },
-  "the leaf network matches the Keras reference scores"() {
-    const pack = load("live-data/corn-model.js", "LIVE_CORN");
-    const net = new LeafNet(pack);
-    for (const check of pack.checks) {
-      const scores = net.run(new Float32Array(128 * 128 * 3).fill(check.fill));
-      scores.forEach((s, i) => assert.ok(Math.abs(s - check.scores[i]) < 1e-3));
-    }
-  },
-  "data.js is importable by the editor and every link is usable"() {
-    const text = fs.readFileSync(here("data.js"), "utf8");
-    const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-    const data = JSON.parse(json);
-    for (const p of data.projects) assert.ok(p.id && p.title && p.tech.length, p.title);
-    assert.ok(!/YOUR_/.test(json), "placeholder link left in data.js");
-  },
-  "every file the pages ask for exists"() {
-    for (const page of ["index.html", "editor.html"]) {
-      const html = fs.readFileSync(here(page), "utf8");
-      for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:?]+)"/g))
-        assert.ok(fs.existsSync(here(ref)), `${page} -> ${ref}`);
-    }
+  "every file the pages, styles and scenes ask for exists"() {
+    for (const page of ["index.html", "editor.html"])
+      for (const [, ref] of text(page).matchAll(/(?:src|href)="([^"#:?]+)"/g)) assert.ok(fs.existsSync(here(ref)), `${page} -> ${ref}`);
+    for (const sheet of ["style.css", "editor.css"])
+      for (const [, ref] of text(sheet).matchAll(/url\(["']?([^"')]+)/g)) if (!ref.startsWith("data:")) assert.ok(fs.existsSync(here(ref)), `${sheet} -> ${ref}`);
   },
 };
 

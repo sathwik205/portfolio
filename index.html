@@ -1,216 +1,181 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#dc0a5e" />
-    <title>Sathwik connects the dots</title>
-    <meta
-      name="description"
-      content="Sathwik Sai Veerapuneni, AI/ML engineer in training. A portfolio made of 16,384 dots: play with live machine learning from his own projects."
-    />
-    <link rel="canonical" href="https://portfolio-six-bice-92.vercel.app/" />
-    <meta name="author" content="Sathwik Sai Veerapuneni" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://portfolio-six-bice-92.vercel.app/" />
-    <meta property="og:site_name" content="Sathwik Sai Veerapuneni" />
-    <meta property="og:title" content="Sathwik connects the dots" />
-    <meta
-      property="og:description"
-      content="A machine learning portfolio made of 16,384 dots. One line, four projects, all playable."
-    />
-    <meta
-      property="og:image"
-      content="https://portfolio-six-bice-92.vercel.app/assets/og.jpg"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="The words Sathwik connects the dots, wrapped in a white looping line drawing on pink"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="assets/fonts/anek-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="style.css" />
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-    <!-- Words and links live in data.js. Edit that file, or use editor.html. -->
-    <script src="data.js" defer></script>
-    <script src="js/kolam.js" defer></script>
-    <script src="js/net.js" defer></script>
-    <script src="js/content.js" defer></script>
-    <script src="js/stage.js" defer></script>
-    <script src="js/scenes.js" defer></script>
-    <script src="js/app.js" defer></script>
-  </head>
-  <body>
-    <a class="skip" href="#work">Skip to the work</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sathwik Sai Veerapuneni, machine learning</title>
+<meta name="description" content="Sathwik Sai Veerapuneni is a computer science student in AI and machine learning. FloraVision, air quality, customer segmentation and family health projects.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://portfolio-six-bice-92.vercel.app/">
+<meta name="author" content="Sathwik Sai Veerapuneni">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-six-bice-92.vercel.app/">
+<meta property="og:site_name" content="Sathwik Sai Veerapuneni">
+<meta property="og:title" content="Sathwik Sai Veerapuneni, machine learning">
+<meta property="og:description" content="I train small neural networks and build the apps around them.">
+<meta property="og:image" content="https://portfolio-six-bice-92.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Sathwik cut through a concrete wall with light pouring through the letters">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- Words and links live in data.js. Edit that file, or use editor.html. -->
+<script src="data.js" defer></script>
+<script src="js/content.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/glsl.js" defer></script>
+<script src="js/glsl2.js" defer></script>
+<script src="js/gl.js" defer></script>
+<script src="js/rooms.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="poster" aria-hidden="true"></div>
+<canvas id="film" aria-hidden="true"></canvas>
 
-    <!-- All dots are drawn here, behind the page. -->
-    <canvas id="dots" aria-hidden="true"></canvas>
-    <canvas id="ink" aria-hidden="true"></canvas>
+<header class="bar" id="bar">
+  <a class="bar-name" href="#top">Sathwik<span> Sai Veerapuneni</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a data-resume href="#contact">Résumé</a>
+  </nav>
+</header>
 
-    <header id="top-bar">
-      <a class="mark" href="#home">
-        <span class="wide" data-content="profile.name">Sathwik Sai Veerapuneni</span>
-        <span class="narrow" data-content="profile.shortName">Sathwik</span>
-      </a>
-      <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="bar-tools">
-        <button class="wide" data-motion type="button" aria-pressed="false">Pause motion</button>
-        <button id="facts-open" type="button">Just the facts</button>
+<!-- The text inside main is written by tools/bake.cjs from data.js, and refreshed from data.js when the page opens. -->
+<main id="top">
+  <section class="scene" id="opening" data-scene="opening" style="--len:1.6">
+    <div class="pin">
+      <div class="lead" data-beat="-1,.36">
+        <h1>Sathwik Sai Veerapuneni</h1>
+        <p>I train small neural networks and build the apps around them.</p>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main>
-      <section id="home" class="hero" data-scene="hero" data-ground="rani">
-        <div class="hero-copy">
-          <h1>
-            <span class="line"><span data-content="page.headlineStart">Sathwik</span></span>
-            <span class="line"><span data-content="page.headlineMain">connects</span></span>
-            <span class="line"><span data-content="page.headlineAccent">the dots.</span></span>
-          </h1>
-          <div class="hero-side">
-            <p data-content="page.heroDescription">
-              I’m a computer science student at Lovely Professional University,
-              specializing in machine learning. I take scattered data and find the line
-              that runs through it.
-            </p>
-            <p class="actions">
-              <a class="button" href="#work">See the work</a>
-              <a class="button quiet" data-resume target="_blank" rel="noopener">Résumé</a>
-            </p>
-          </div>
+  <section class="scene" id="about" data-scene="face" style="--len:1.6">
+    <div class="pin">
+      <div class="words" data-beat="-.35,.66">
+        <h2 class="speech" id="speech">I look for the signal in noisy data: leaf photos, sensor readings, sales logs, health numbers. Then I build something people can use with it.</h2>
+        <div class="facts">
+          <p>Computer science student in AI and machine learning at Lovely Professional University. Based in Punjab, India.</p>
+          <p>Top 10 in a national-level hackathon. Two Oracle certifications. More than 100 data structures and algorithms problems solved.</p>
         </div>
-        <div class="hero-play" id="hero-play">
-          <p id="loop-count" role="status">One line around every dot</p>
-          <p id="loop-hint">Click between two dots to cut the line.</p>
-          <button id="reconnect" class="button small" type="button" hidden>
-            Reconnect it
-          </button>
-        </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      <section id="about" class="about" data-scene="portrait" data-ground="turmeric">
-        <div class="about-text">
-          <p class="statement">
-            A kolam is a South Indian floor drawing. It starts as a grid of dots, then
-            one line finds its way around them all.
-          </p>
-          <p class="statement">
-            Machine learning isn’t so different. Data comes in scattered, and the work is
-            finding the line.
-          </p>
-          <div class="about-bio">
-            <h2><span data-content="page.identityTagline"></span></h2>
-            <p data-content="page.biography"></p>
-            <dl id="about-facts"></dl>
-            <p class="actions">
-              <a class="button" data-resume target="_blank" rel="noopener">Read the résumé</a>
-              <a class="button quiet" data-link="github" target="_blank" rel="noopener">GitHub</a>
-              <a class="button quiet" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-            </p>
-          </div>
-        </div>
-        <div class="about-figure">
-          <div class="portrait" data-stage>
-            <img
-              data-portrait
-              src="assets/sathwik-800.webp"
-              alt="Portrait of Sathwik Sai Veerapuneni"
-              width="800"
-              height="800"
-            />
-          </div>
-          <p class="note">
-            Same dots, new job. This page has 16,384 of them, because that is how many
-            pixels one of my neural networks sees. You’ll meet it next.
-          </p>
-        </div>
-      </section>
+  <div id="work" tabindex="-1"></div>
+  <section class="scene" id="floravision" data-scene="leaf" style="--len:2.7">
+    <div class="pin">
+      <div class="title-low" data-beat="-.35,.27">
+        <h2 class="giant">FloraVision</h2>
+        <p class="line">Screens crop leaves for disease with a phone camera.</p>
+      </div>
+      <div class="note note-right" data-beat=".66,1.16">
+        <p class="big">Six crops.<br>27 leaf conditions.</p>
+        <p>One compact convolutional network for each crop, trained from scratch, about 20,000 parameters each.</p>
+      </div>
+      <div class="note note-left" data-beat="1.44,1.80">
+        <p class="big">Built to spot marks like this one.</p>
+        <p>Built with TensorFlow, Keras, TensorFlow.js, Next.js and TypeScript. This is an early version and has not been validated for real diagnosis.</p>
+        <p class="acts"><button class="out" type="button" data-more="floravision" aria-haspopup="dialog">How it works<span class="hush"> (FloraVision)</span></button><a class="out" href="https://github.com/sathwik205/FloraVision">Code on GitHub<span class="hush"> (FloraVision)</span></a></p>
+      </div>
+    </div>
+  </section>
 
-      <!-- Projects are built from data.js by js/content.js -->
-      <div id="work"></div>
-      <noscript>
-        <div class="noscript">
-          <h2>Work</h2>
-          <p>
-            The projects on this page are drawn with JavaScript. Without it, you can read
-            the code on
-            <a href="https://github.com/sathwik205">GitHub</a> or write to
-            <a href="mailto:veerapunenisathwik@gmail.com">veerapunenisathwik@gmail.com</a>.
-          </p>
+  <section class="scene" id="air-quality" data-scene="air" style="--len:1.8">
+    <div class="pin">
+      <div class="air-level" data-beat="-.06,.83" aria-hidden="true">
+        <div class="levels" id="levels">
+          <span data-l="0">Hazardous</span><span data-l="1">Poor</span><span data-l="2">Moderate</span><span data-l="3">Good</span>
         </div>
-      </noscript>
+      </div>
+      <div class="air-text" data-beat="-.06,.83">
+        <h2>Pollution Level Categorization</h2>
+        <p>Sorts sensor readings into four air quality levels, from hazardous to good, by comparing each one with the seven most similar readings it has seen.</p>
+        <p>96.6% test accuracy on 1,000 held-out readings. Team project. Co-author of the accompanying paper.</p>
+        <p class="acts"><button class="out" type="button" data-more="air-quality" aria-haspopup="dialog">How it works<span class="hush"> (Pollution Level Categorization)</span></button><a class="out" href="https://github.com/sathwik205/Pollution-Level-Categorization-using-K-Nearest-Neighbor">Code on GitHub<span class="hush"> (Pollution Level Categorization)</span></a></p>
+      </div>
+    </div>
+  </section>
 
-      <section id="toolkit" class="toolkit" data-scene="toolkit" data-ground="flour">
-        <div class="toolkit-head">
-          <h2>One line runs<br />through all of it.</h2>
-          <div>
-            <div class="picker" id="group-picker" role="group" aria-label="Skill groups"></div>
-            <p id="group-text" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="skills" id="skills" data-stage></div>
-      </section>
+  <section class="scene" id="customer-segmentation" data-scene="stones" style="--len:1.9">
+    <div class="pin">
+      <div class="stones-a" data-beat="-.35,.40"><p class="big">Each stone is one customer.<br>Its height is what they spent.</p></div>
+      <div class="stones-b" data-beat=".56,.94">
+        <h2>Customer Segmentation</h2>
+        <p>Turns a raw sales log into four groups of customers by how recently, how often and how much they buy.</p>
+        <p>K-Means, with a silhouette score of 0.62. Team project. Co-author of the accompanying paper.</p>
+        <p class="acts"><button class="out" type="button" data-more="customer-segmentation" aria-haspopup="dialog">How it works<span class="hush"> (Customer Segmentation)</span></button><a class="out" href="https://github.com/sathwik205/Advanced-Customer-Segmentation-Persona-Generation">Code on GitHub<span class="hush"> (Customer Segmentation)</span></a></p>
+      </div>
+    </div>
+  </section>
 
-      <section id="journey" class="journey" data-scene="journey" data-ground="neel">
-        <h2>The line<br />so far.</h2>
-        <ol id="milestones" data-stage></ol>
-      </section>
+  <section class="scene" id="family-health" data-scene="heart" style="--len:1.6">
+    <div class="pin">
+      <div class="health-text" data-beat="-.12,.64">
+        <h2>Family Health AI Tracker</h2>
+        <p>A health log for the whole family. It checks each reading, then uses Gemini to put the numbers in plain words.</p>
+        
+        <p class="acts"><button class="out" type="button" data-more="family-health" aria-haspopup="dialog">How it works<span class="hush"> (Family Health AI Tracker)</span></button></p>
+      </div>
+    </div>
+  </section>
 
-      <section id="contact" class="contact" data-scene="name" data-ground="rani">
-        <div class="contact-text">
-          <h2>Your turn.<br />Join the dots.</h2>
-          <form id="hello">
-            <label for="visitor">Your name</label>
-            <input
-              id="visitor"
-              name="visitor"
-              type="text"
-              maxlength="40"
-              autocomplete="given-name"
-              placeholder="Type it here"
-            />
-            <p class="help" id="name-note">
-              Every name draws its own kolam. Yours stays in this browser.
-            </p>
-            <p class="actions">
-              <button class="button" type="submit">Write to Sathwik</button>
-              <button class="button quiet" type="button" id="save-kolam">
-                Save the drawing
-              </button>
-            </p>
-          </form>
-          <ul class="ways" id="ways"></ul>
-        </div>
-        <div class="contact-stage" data-stage aria-hidden="true"></div>
-        <footer>
-          <span data-content="profile.name">Sathwik Sai Veerapuneni</span>
-          <span id="place"></span>
-          <button type="button" data-motion>Pause motion</button>
-          <a href="#home">Back to the first dot</a>
-        </footer>
-      </section>
-    </main>
+  <section class="record" id="record" data-scene="white">
+    <h2>What I work with</h2>
+    <dl class="kit">
+      <div><dt>Languages</dt><dd>Python, Java, C++, Kotlin</dd></div>
+      <div><dt>Machine learning</dt><dd>Scikit-Learn, TensorFlow, Flask</dd></div>
+      <div><dt>Foundations</dt><dd>Data structures and algorithms, object-oriented programming, model optimization</dd></div>
+      <div><dt>Tools</dt><dd>MySQL, JDBC, Jupyter, GitHub</dd></div>
+    </dl>
+    <div class="ledger">
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li><b>Lovely Professional University</b><span>B.Tech in Computer Science and Engineering, AI and ML</span><i>2023 to now</i></li>
+          <li><b>Narayana Junior College</b><span>Intermediate</span><i>2021 to 2023</i></li>
+          <li><b>Narayana High School</b><span>Matriculation</span><i>2020 to 2021</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certificates and results</h3>
+        <ul>
+          <li><b><a href="https://drive.google.com/file/d/18sEQT0DoaFQNZ9ylgClwzwNsSukv8iu8/view?usp=drive_link">Oracle Cloud Infrastructure</a></b><span>AI Foundations Associate</span><i>2025</i></li>
+          <li><b><a href="https://drive.google.com/file/d/1ECwTWmlI5jfn7bw_E4WL8xdCAkoI4Pk-/view?usp=drive_link">Oracle Data Platform</a></b><span>Foundations Associate</span><i>2025</i></li>
+          <li><b>DSA Certification, I Am Neo</b><span>Data structures and algorithms program</span><i>2024</i></li>
+          <li><b>Top 10, national-level hackathon</b><span>Competitive event</span><i>Feb 2024</i></li>
+          <li><b><a href="https://leetcode.com/sathwik205">100+ problems solved</a></b><span>Data structures and algorithms on LeetCode</span><i>Ongoing</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <dialog id="facts" aria-labelledby="facts-title">
-      <button class="close" type="button" aria-label="Close">Close</button>
-      <div id="facts-body"></div>
-    </dialog>
-    <div id="toast" role="status"></div>
-  </body>
+  <section class="close" id="contact" data-scene="white" data-figure>
+    <div class="close-in">
+      <h2>Aspiring AI and ML engineer.<br>Write to me.</h2>
+      <a class="mail" href="mailto:veerapunenisathwik@gmail.com">veerapunenisathwik<wbr>@gmail.com</a>
+      <ul class="links">
+        <li><a href="https://drive.google.com/file/d/1rCzvBk2MWBzSmkXou-yluoF7UXfD8mRH/view?usp=drive_link">Résumé</a></li>
+        <li><a href="https://github.com/sathwik205">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/veerapunenisathwikchowdary">LinkedIn</a></li>
+        <li><a href="tel:+916302894017">+91-6302894017</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="story" id="story" aria-labelledby="story-title">
+  <div class="sheet" data-lenis-prevent>
+    <button class="story-close" type="button" data-close>Close</button>
+    <div class="story-in"></div>
+  </div>
+</dialog>
+</body>
 </html>

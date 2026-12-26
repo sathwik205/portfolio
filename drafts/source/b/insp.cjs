@@ -1,2 +1,0 @@
-const fs=require('fs');global.window={};for(const f of ['air','customers'])eval(fs.readFileSync('/home/user/portfolio/live-data/'+f+'.js','utf8'));
-const show=(o,d=0)=>{for(const k in o){const v=o[k];console.log(' '.repeat(d*2)+k+':',typeof v==='object'?(Array.isArray(v)?'arr'+v.length:''):String(v).slice(0,90)+(String(v).length>90?` (len ${String(v).length})`:''));if(v&&typeof v==='object'&&d<3)show(v,d+1)}};show(window.LIVE_AIR);console.log('---');show(window.LIVE_CUSTOMERS);
