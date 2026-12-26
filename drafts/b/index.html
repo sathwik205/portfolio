@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sathwik Sai Veerapuneni, machine learning</title>
+<meta name="description" content="Sathwik Sai Veerapuneni is a computer science student who trains small machine learning models and builds the apps around them. Punjab, India.">
+<meta name="theme-color" content="#e8e8e6">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="head" id="head">
+  <a class="head-name" href="#top">Sathwik Sai Veerapuneni</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+
+<section class="scene lens" id="top" data-scene="lens">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h1 class="gl-name"><span>Sathwik Sai</span> <span>Veerapuneni</span></h1>
+    <div class="intro" data-block="intro">
+      <p>Computer science student working in machine learning.</p>
+      <p class="quiet">Punjab, India</p>
+    </div>
+    <div class="about" id="about-text">
+      <p class="gl-stmt">I train small models from scratch, then build the apps that put them to use.</p>
+      <ul class="facts">
+        <li data-block="f1"><b>Computer Science</b>Lovely Professional University, focused on machine learning and AI</li>
+        <li data-block="f2"><b>Top 10</b>National-level hackathon, February 2024</li>
+        <li data-block="f3"><b>Oracle certified, 2025</b>OCI AI Foundations Associate and Data Platform Foundations Associate</li>
+        <li data-block="f4"><b>100+ problems</b>Data structures and algorithms, on <a href="https://leetcode.com/sathwik205">LeetCode</a></li>
+      </ul>
+    </div>
+  </div>
+  <span class="anchor" id="about"></span>
+</section>
+
+<section class="scene flora" id="work" data-scene="flora">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy" data-block="flora1">
+      <h2>FloraVision</h2>
+      <p>An app for screening crop leaves with a phone camera. Six crops, 27 leaf conditions, and one compact network per crop, trained from scratch.</p>
+    </div>
+    <div class="copy second" data-block="flora2">
+      <p>Each network has about 20,000 parameters. These plates hold what the corn network sees in one leaf, layer by layer, from edges to a coarse map of where the damage is.</p>
+      <p class="quiet">TensorFlow, Keras, Next.js, TypeScript. An early version, not validated for real diagnosis.</p>
+      <a class="link" href="https://github.com/sathwik205/FloraVision">FloraVision on GitHub</a>
+    </div>
+    <div class="tags" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene air" data-scene="air">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy" data-block="air">
+      <h2>Pollution Level Categorization</h2>
+      <p>A K-nearest-neighbours classifier that sorts sensor readings into four air quality levels. It was right on 96.6% of 1,000 held-out readings.</p>
+      <p class="quiet">k = 7, Manhattan distance. Team project.</p>
+      <a class="link" href="https://github.com/sathwik205/Pollution-Level-Categorization-using-K-Nearest-Neighbor">Pollution Level Categorization on GitHub</a>
+    </div>
+    <div class="tags" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="scene cust" data-scene="cust">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy" data-block="cust">
+      <h2>Customer Segmentation</h2>
+      <p>Turns a raw sales log into four customer groups, by how recently, how often and how much people buy.</p>
+      <p class="quiet">K-Means, PCA, Streamlit. Silhouette score 0.62. Team project.</p>
+      <a class="link" href="https://github.com/sathwik205/Advanced-Customer-Segmentation-Persona-Generation">Customer Segmentation on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="scene health" data-scene="health">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="copy" data-block="health">
+      <h2>Family Health AI Tracker</h2>
+      <p>A health log for the whole family. It checks each reading, then uses Gemini to put the numbers in plain words.</p>
+      <p class="quiet">Flask, Gemini API. No public link.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene close" id="contact" data-scene="close">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="close-h">Looking for a role in AI and machine learning.</h2>
+    <a class="gl-mail" href="mailto:veerapunenisathwik@gmail.com"><span>veerapunenisathwik</span><span>@gmail.com</span></a>
+    <ul class="links">
+      <li><a class="link" href="https://github.com/sathwik205">GitHub</a></li>
+      <li><a class="link" href="https://linkedin.com/in/veerapunenisathwikchowdary">LinkedIn</a></li>
+      <li><a class="link" href="https://leetcode.com/sathwik205">LeetCode</a></li>
+      <li><a class="link" href="https://drive.google.com/file/d/1rCzvBk2MWBzSmkXou-yluoF7UXfD8mRH/view?usp=drive_link">Résumé</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

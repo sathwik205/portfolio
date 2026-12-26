@@ -1,0 +1,4 @@
+const fs=require('fs');global.window={};eval(fs.readFileSync('/home/user/portfolio/live-data/customers.js','utf8'));const d=window.LIVE_CUSTOMERS;
+const dec=(c)=>{const b=Buffer.from(c.v,'base64');const a=new Uint16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));return Float64Array.from(a,v=>(c.lo+(c.hi-c.lo)*v/65535-c.mean)/c.sd)};
+const X=d.cols.map(dec),n=d.n;let C=[0,1,2,3].map(k=>X.map(x=>x[(k*4099+17)%n]));let L=new Int32Array(n);
+for(let it=0;it<80;it++){const S=C.map(()=>[0,0,0,0]);for(let i=0;i<n;i++){let b=0,bd=1e9;for(let k=0;k<4;k++){let q=0;for(let j=0;j<3;j++)q+=(X[j][i]-C[k][j])**2;if(q<bd){bd=q;b=k}}L[i]=b;for(let j=0;j<3;j++)S[b][j]+=X[j][i];S[b][3]++}C=S.map((s,k)=>s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:C[k]);if(it==79)console.log(S.map(s=>(s[3]/n*64).toFixed(1)),C.map(c=>c.map(v=>v.toFixed(2)).join(' ')))}

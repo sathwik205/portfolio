@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const [u,o,s]=process.argv.slice(2);const [W,H]=s.split('x').map(Number);const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});await p.goto(u);await p.waitForTimeout(500);await p.screenshot({path:o});await b.close()})()
